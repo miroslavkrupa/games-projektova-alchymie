@@ -161,6 +161,9 @@ na úvodu stačí kliknout na *Pokračovat*.
 - `i18n/`, `tools/i18n-*.mjs` – zdrojové překlady a nástroje (viz `i18n/README.md`)
 - `js/career.js` – kariéra a odznaky: hodnosti (`RANKS`), odznaky (`BADGES`), historie her a Životopis
 - `js/share.js` – kód postupu: přenos postupu mezi zařízeními a obrazovka Kontrola postupu pro učitele
+- `js/qr.js` – vlastní generátor QR kódů (kód postupu jako QR na obrazovce)
+- `js/vendor/jsQR.js` – knihovna [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (licence Apache 2.0) pro čtení QR
+  z kamery tam, kde to prohlížeč sám neumí; načítá se až při otevření čtečky
 - `js/game.js` – herní logika, vykreslování a ukládání rozehrané hry
 
 ### Jak přidat obsah
@@ -268,6 +271,11 @@ učiteli ke kontrole. Vše běží v prohlížeči, bez serveru a bez účtů.
   dohrát (např. 1 základní a 1 náročný) a na kolik hvězd. Zaškrtnutím jde počítat jen hry odehrané
   od zvoleného data. Tabulka u každého ukáže splněno, nebo nesplněno, a rozpis po úrovních. Tabulku jde stáhnout
   jako CSV. Seznam studentů zůstává jen v prohlížeči učitele (`projektova-alchymie-trida`).
+- **QR kód:** vytvořený kód jde zobrazit jako QR (**Zobrazit QR kód**) a v druhém zařízení načíst
+  fotoaparátem (**Nahrát kód → Naskenovat QR kód**, učitel má stejné tlačítko v Kontrole postupu a může
+  skenovat studenty jednoho po druhém). Na webu QR obsahuje odkaz, takže ho přečte i běžný fotoaparát
+  telefonu. Obraz z kamery se zpracuje jen v prohlížeči. Kamera funguje jen na zabezpečené adrese
+  (https nebo localhost). Kód s velkým postupem dá hustý QR, který musí zabrat většinu obrazu.
 - **Co kód obsahuje:** jméno, čas vytvoření, rekordy a hvězdy projektů, atlas, odznaky a historii
   posledních 50 her (projekt, čas, body, hvězdy, selhání). Je zkomprimovaný a má kontrolní součet,
   takže překlep nebo ruční úprava ho rozbije. Při čtení se z něj berou jen známá id a čísla.

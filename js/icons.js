@@ -184,6 +184,12 @@ const ICON_SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none
   <path d="M5.5 4h13.5l-2.6 4.5L19 13H5.5z" style="fill:var(--primary)"/>
   <path d="M5.5 21.5V3"/>
 </symbol>
+<symbol id="i-qr" viewBox="0 0 24 24">
+  <rect x="3.5" y="3.5" width="6" height="6" rx="1"/>
+  <rect x="14.5" y="3.5" width="6" height="6" rx="1"/>
+  <rect x="3.5" y="14.5" width="6" height="6" rx="1"/>
+  <path d="M14.5 14.5h2.5v2.5M20.5 14.4v.2M20.5 20.5h-2.5v-2.5M14.5 20.4v.2" style="stroke-width:2.4"/>
+</symbol>
 <symbol id="i-stahnout" viewBox="0 0 24 24">
   <path d="M12 3.5v11M7 10l5 5 5-5" style="stroke-width:2.6"/>
   <path d="M4 16.5v3.5h16v-3.5"/>

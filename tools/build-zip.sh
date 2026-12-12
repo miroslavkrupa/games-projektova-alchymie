@@ -10,9 +10,9 @@ NAME=projektova-alchymie
 # Soubory hry = verzované soubory kromě vývojových složek a souborů (a obrázků pro sdílení na sítích).
 FILES=$(git ls-files | grep -v -E '^(tools/|i18n/|navrh-|\.claude/|\.gitignore$|README\.md$|img/og)')
 
-# Kontrola sw.js: každý soubor hry (kromě sw.js a licencí písem) musí být v OFFLINE_FILES a naopak.
+# Kontrola sw.js: každý soubor hry (kromě sw.js a textů licencí) musí být v OFFLINE_FILES a naopak.
 LISTED=$(sed -n '/^const OFFLINE_FILES = \[/,/^\];/p' sw.js | grep -o "'[^']*'" | tr -d "'" | grep -v '/$' | sort)
-EXPECTED=$(echo "$FILES" | grep -v -E '^sw\.js$|^fonts/OFL-' | sort)
+EXPECTED=$(echo "$FILES" | grep -v -E '^sw\.js$|^fonts/OFL-|LICENSE' | sort)
 if [ "$LISTED" != "$EXPECTED" ]; then
   echo "Seznam OFFLINE_FILES v sw.js neodpovídá souborům hry (< chybí v sw.js, > navíc v sw.js):" >&2
   diff <(echo "$EXPECTED") <(echo "$LISTED") >&2 || true

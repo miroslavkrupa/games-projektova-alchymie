@@ -158,7 +158,7 @@ function progressSummary(p) {
 
 // ---------- Dialog „Přenos a sdílení postupu“ (hráč) ----------
 
-const SHARE = { tab: 'send', name: '', code: '', input: '', preview: null, error: '', merged: null, copied: '' };
+const SHARE = { tab: 'send', name: '', code: '', qr: false, input: '', preview: null, error: '', merged: null, copied: '' };
 try { SHARE.name = localStorage.getItem(NAME_KEY) || ''; } catch { /* nic */ }
 
 const codeLink = code => `${location.origin}${location.pathname}#postup=${code}`;
@@ -189,15 +189,20 @@ function shareModal() {
       <div class="actions left">
         <button class="btn" data-action="shareCopy" data-val="code">${tr('Zkopírovat kód')}</button>
         ${location.protocol.startsWith('http') ? `<button class="btn" data-action="shareCopy" data-val="link">${tr('Zkopírovat odkaz')}</button>` : ''}
+        <button class="btn" data-action="shareQr" aria-expanded="${SHARE.qr}">${ic('qr')} ${SHARE.qr ? tr('Skrýt QR kód') : tr('Zobrazit QR kód')}</button>
         ${SHARE.copied ? `<span class="copied" role="status">${ic('fajfka')} ${SHARE.copied}</span>` : ''}
       </div>
+      ${SHARE.qr ? qrBox() : ''}
       <p class="hint">${tr('Rozehraný projekt v kódu není, ten dohraj tam, kde jsi ho začal(a).')}</p>` : ''}`;
   const pv = SHARE.preview;
   const receive = `
     <p>${tr('Vlož kód nebo odkaz z jiného zařízení. Postup z kódu se <b>sloučí</b> s postupem v tomto zařízení: zůstanou vyšší rekordy a hvězdy, atlas a odznaky se spojí. O nic nepřijdeš.')}</p>
     <label class="field"><span>${tr('Kód postupu')}</span>
       <textarea class="code-area" rows="4" data-bind="shareInput" placeholder="PA1-…">${escHtml(SHARE.input)}</textarea></label>
-    <div class="actions left"><button class="btn primary" data-action="shareLoad">${ic('lupa')} ${tr('Načíst kód')}</button></div>
+    <div class="actions left">
+      <button class="btn primary" data-action="shareLoad">${ic('lupa')} ${tr('Načíst kód')}</button>
+      <button class="btn" data-action="scan" data-val="share">${ic('qr')} ${tr('Naskenovat QR kód')}</button>
+    </div>
     ${SHARE.error ? `<p class="form-msg bad" role="alert">${ic('bad')} ${SHARE.error}</p>` : ''}
     ${pv ? `
       <div class="code-preview">
@@ -238,6 +243,149 @@ async function loadSharedCode() {
   }
   render();
 }
+
+// ---------- QR kód: zobrazení a čtení fotoaparátem ----------
+
+/** QR s kódem postupu. Na webu obsahuje odkaz, takže ho přečte i běžný fotoaparát telefonu a otevře hru. */
+function qrBox() {
+  const svg = qrSvg(location.protocol.startsWith('http') ? codeLink(SHARE.code) : SHARE.code, tr('QR kód s tvým postupem'));
+  if (!svg) return `<p class="form-msg bad">${ic('bad')} ${tr('Kód je na QR příliš dlouhý. Použij zkopírování kódu.')}</p>`;
+  return `<div class="qr-box">${svg}
+    <p class="hint">${tr('V druhém zařízení otevři Nahrát kód → Naskenovat QR kód. Na telefonu ho přečte i běžný fotoaparát.')}</p></div>`;
+}
+
+// Okno čtečky žije mimo #app, aby ho překreslení hry nezahodilo i s obrazem z kamery.
+const SCAN = { el: null, stream: null, mode: null, timer: 0, last: '', token: 0, forceLib: false };
+
+function loadJsQr() {
+  return new Promise((resolve, reject) => {
+    if (window.jsQR) { resolve(); return; }
+    const el = document.createElement('script');
+    el.src = new URL('js/vendor/jsQR.js', document.baseURI).href;
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error('script'));
+    document.head.appendChild(el);
+  });
+}
+
+/** Čtečka QR: vestavěná v prohlížeči (Android, Chrome na Macu), jinak knihovna jsQR (iPhone, Firefox). */
+async function makeQrReader() {
+  if (!SCAN.forceLib && 'BarcodeDetector' in window) {
+    try {
+      if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) {
+        const det = new BarcodeDetector({ formats: ['qr_code'] });
+        return async video => (await det.detect(video)).map(x => x.rawValue);
+      }
+    } catch { /* použije se knihovna */ }
+  }
+  await loadJsQr();
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  return async video => {
+    const w = video.videoWidth, h = video.videoHeight;
+    if (!w || !h) return [];
+    canvas.width = w; canvas.height = h;
+    ctx.drawImage(video, 0, 0, w, h);
+    const r = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+    return r && r.data ? [r.data] : [];
+  };
+}
+
+function closeScanner() {
+  SCAN.token++;
+  clearTimeout(SCAN.timer);
+  if (SCAN.stream) SCAN.stream.getTracks().forEach(t => t.stop());
+  if (SCAN.el) SCAN.el.remove();
+  SCAN.el = null; SCAN.stream = null;
+}
+
+/** Zpracuje přečtený text. Vrací true, když se má čtení ukončit. */
+async function handleScan(text, status) {
+  const codes = findCodes(text);
+  if (!codes.length) { status(tr('Tohle není QR kód s postupem.'), true); return false; }
+  if (SCAN.mode !== 'teacher') {
+    closeScanner();
+    S.modal = 'share'; SHARE.tab = 'receive'; SHARE.input = codes[0];
+    loadSharedCode();
+    return true;
+  }
+  // Učitel skenuje jednoho studenta za druhým, okno zůstává otevřené.
+  if (codes[0] === SCAN.last) return false;
+  SCAN.last = codes[0];
+  try {
+    const e = await decodeCode(codes[0]);
+    const r = addToClass([e]);
+    const name = e.name || tr('(bez jména)');
+    const msg = r.added ? tr('{name}: přidáno do seznamu.', { name }) : r.updated ? tr('{name}: aktualizováno.', { name }) : tr('{name}: v seznamu už je novější kód.', { name });
+    TEACH.msg = msg; TEACH.bad = false;
+    status(`${msg} ${tr('Můžeš naskenovat další kód.')}`);
+    render();
+  } catch (err) { status(codeError(err), true); }
+  return false;
+}
+
+async function openScanner(mode) {
+  closeScanner();
+  const el = document.createElement('div');
+  el.className = 'modal-back scan-back';
+  el.dataset.action = 'scanClose';
+  el.innerHTML = `
+    <div class="scan card" role="dialog" aria-label="${tr('Čtení QR kódu')}">
+      <div class="modal-head"><h2>${ic('qr')} ${tr('Naskenuj QR kód')}</h2><button class="btn ghost" data-action="scanClose" aria-label="${tr('Zavřít')}">${ic('zavrit')}</button></div>
+      <div class="scan-view"><video playsinline muted></video><span class="scan-frame" aria-hidden="true"></span></div>
+      <p class="scan-status" role="status">${tr('Spouštím fotoaparát…')}</p>
+    </div>`;
+  document.body.appendChild(el);
+  Object.assign(SCAN, { el, mode, last: '' });
+  const token = SCAN.token;
+  const alive = () => SCAN.token === token && SCAN.el === el;
+  const status = (text, bad = false) => {
+    const node = el.querySelector('.scan-status');
+    node.textContent = text;
+    node.classList.toggle('bad', bad);
+  };
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status(tr('Fotoaparát tu není k dispozici. Funguje jen na zabezpečené adrese (https).'), true);
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+  } catch (err) {
+    if (!alive()) return;
+    status(err && err.name === 'NotAllowedError' ? tr('Přístup k fotoaparátu je zakázaný. Povol ho v prohlížeči a zkus to znovu.')
+      : err && (err.name === 'NotFoundError' || err.name === 'OverconstrainedError') ? tr('Nenašel jsem žádný fotoaparát.')
+        : tr('Fotoaparát se nepodařilo spustit.'), true);
+    return;
+  }
+  if (!alive()) { stream.getTracks().forEach(t => t.stop()); return; }
+  SCAN.stream = stream;
+  const video = el.querySelector('video');
+  video.srcObject = stream;
+  try { await video.play(); } catch { /* přehrání spustí až dotyk uživatele */ }
+  let reader;
+  try { reader = await makeQrReader(); } catch {
+    if (alive()) status(tr('Čtečku QR kódů se nepodařilo načíst.'), true);
+    return;
+  }
+  if (!alive()) return;
+  status(tr('Namiř fotoaparát na QR kód s postupem, ať zabere většinu obrazu.'));
+  const tick = async () => {
+    if (!alive()) return;
+    let texts = [];
+    try { texts = await reader(video); } catch { texts = []; }
+    if (!alive()) return;
+    for (const text of texts) if (await handleScan(text, status)) return;
+    if (alive()) SCAN.timer = setTimeout(tick, 250);
+  };
+  tick();
+}
+
+// Esc zavře jen čtečku (ne dialog pod ní); při odchodu ze stránky se kamera vypne.
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && SCAN.el) { e.stopImmediatePropagation(); closeScanner(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && SCAN.el) closeScanner(); });
 
 // ---------- Kontrola postupu (učitel) ----------
 
@@ -443,6 +591,7 @@ function teacherScreen() {
         <textarea class="code-area" rows="5" data-bind="teachInput" placeholder="${tr('Vlož jeden nebo víc kódů. Může to být i celý text e-mailů, kódy si najdu.')}">${escHtml(TEACH.input)}</textarea></label>
       <div class="actions left">
         <button class="btn primary" data-action="teacherAdd">${ic('novy')} ${tr('Přidat do seznamu')}</button>
+        <button class="btn" data-action="scan" data-val="teacher">${ic('qr')} ${tr('Naskenovat QR kód')}</button>
       </div>
       ${TEACH.msg ? `<p class="form-msg ${TEACH.bad ? 'bad' : 'good'}" role="status">${TEACH.msg}</p>` : ''}
       <p class="hint">${tr('Kód má kontrolní součet proti překlepům a ručním úpravám, ale není to ověřený podpis. Stejné hry u dvou studentů tabulka označí.')}</p>
@@ -517,6 +666,9 @@ const SHARE_ACTIONS = {
     });
   },
   shareLoad() { loadSharedCode(); },
+  shareQr() { SHARE.qr = !SHARE.qr; },
+  scan({ val }) { openScanner(val); },
+  scanClose() { closeScanner(); },
   shareMerge() {
     if (!SHARE.preview) return;
     const d = mergeProgress(SHARE.preview.p);
