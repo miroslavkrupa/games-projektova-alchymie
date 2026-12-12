@@ -1629,7 +1629,8 @@ function intro() {
     <div class="project-list">${SCENARIOS.filter(sc => sc.level === 'insane').map(row).join('')}</div>
     ${shareBox()}
     ${offlineBox()}
-    ${progressReset()}`;
+    ${progressReset()}
+    ${teacherLink()}`;
 }
 
 // ---------- Hraní bez internetu: instalace jako aplikace, nebo ZIP ke stažení ----------

@@ -205,7 +205,7 @@ function shareModal() {
         <p>${summaryLine(progressSummary(pv.p))}</p>
         <div class="actions left">
           <button class="btn primary" data-action="shareMerge">${tr('Sloučit s postupem v tomto zařízení')}</button>
-          <button class="btn" data-action="shareToClass">${ic('tym')} ${tr('Přidat do kontroly postupu (učitel)')}</button>
+          ${isTeacherBrowser() ? `<button class="btn" data-action="shareToClass">${ic('tym')} ${tr('Přidat do kontroly postupu (učitel)')}</button>` : ''}
         </div>
       </div>` : ''}
     ${SHARE.merged ? `<p class="form-msg good" role="status">${ic('fajfka')} ${SHARE.merged}</p>` : ''}`;
@@ -456,10 +456,15 @@ function shareBox() {
       <p class="hint">${tr('Postup je uložený jen v tomto prohlížeči. Kódem ho přeneseš do jiného zařízení nebo pošleš učiteli ke kontrole.')}</p>
       <div class="actions left">
         <button class="btn" data-action="share">${ic('sponka')} ${tr('Přenést nebo sdílet postup')}</button>
-        <button class="btn ghost" data-action="teacher">${ic('lupa')} ${tr('Kontrola postupu (pro učitele)')}</button>
       </div>
     </div>`;
 }
+
+/** Nenápadný odkaz na kontrolu postupu úplně dole na úvodní obrazovce, aby se nepletl hráčům. */
+const teacherLink = () => `<p class="teacher-link"><button class="btn ghost" data-action="teacher">${tr('Pro učitele')}</button></p>`;
+
+/** Učitelův prohlížeč = ten, kde už byla kontrola postupu otevřená (seznam třídy je založený). */
+const isTeacherBrowser = () => { try { return localStorage.getItem(CLASS_KEY) !== null; } catch { return false; } };
 
 // ---------- Akce (game.js je přidá do ACTIONS) ----------
 
@@ -499,7 +504,7 @@ const SHARE_ACTIONS = {
     SHARE.preview = null; SHARE.input = '';
     S = { screen: 'teacher', sc: null, modal: null };
   },
-  teacher() { S = { screen: 'teacher', sc: null, modal: null }; TEACH.msg = ''; TEACH.confirmClear = false; },
+  teacher() { S = { screen: 'teacher', sc: null, modal: null }; TEACH.msg = ''; TEACH.confirmClear = false; saveClass(getClass()); },
   teacherAdd() { teacherAdd(); },
   teacherOpen({ id }) { TEACH.open = TEACH.open === id ? null : id; },
   teacherRemove({ id }) {

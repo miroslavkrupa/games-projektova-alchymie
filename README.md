@@ -260,7 +260,8 @@ učiteli ke kontrole. Vše běží v prohlížeči, bez serveru a bez účtů.
   Kód (začíná `PA1-`) nebo odkaz s kódem pošle učiteli, nebo ho v jiném zařízení vloží do záložky
   **Nahrát kód**. Postup se tam **sloučí** s místním: zůstanou vyšší rekordy a hvězdy, atlas a odznaky
   se sjednotí, historie her se spojí. Rozehraný projekt se nepřenáší.
-- **Učitel:** na úvodní obrazovce **Kontrola postupu (pro učitele)**. Vloží kódy nebo odkazy od
+- **Učitel:** nenápadný odkaz **Pro učitele** úplně dole na úvodní obrazovce otevře Kontrolu postupu
+  (tlačítko „Přidat do kontroly postupu“ u náhledu kódu se pak ukazuje jen v tomto prohlížeči). Vloží kódy nebo odkazy od
   studentů (klidně celý text e-mailů, kódy se v něm najdou) a vidí tabulku třídy: pozici, hvězdy,
   dohrané projekty, odznaky, vzorce, poslední hru a u každého projektu nejlepší hvězdy a body. Detail
   ukáže historii her. V **Zadání cvičení** vybere projekty, potřebný počet hvězd a případně datum,
