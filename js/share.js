@@ -443,13 +443,13 @@ function teacherScreen() {
         <textarea class="code-area" rows="5" data-bind="teachInput" placeholder="${tr('Vlož jeden nebo víc kódů. Může to být i celý text e-mailů, kódy si najdu.')}">${escHtml(TEACH.input)}</textarea></label>
       <div class="actions left">
         <button class="btn primary" data-action="teacherAdd">${ic('novy')} ${tr('Přidat do seznamu')}</button>
-        <button class="btn ghost" data-action="restart">${ic('zpet')} ${tr('Zpět na úvod')}</button>
       </div>
       ${TEACH.msg ? `<p class="form-msg ${TEACH.bad ? 'bad' : 'good'}" role="status">${TEACH.msg}</p>` : ''}
       <p class="hint">${tr('Kód má kontrolní součet proti překlepům a ručním úpravám, ale není to ověřený podpis. Stejné hry u dvou studentů tabulka označí.')}</p>
     </div>
     ${taskBox}
-    ${table}`;
+    ${table}
+    <p class="teacher-link"><button class="btn ghost" data-action="restart">${tr('Zpět na úvod')}</button></p>`;
 }
 
 function classCsv() {
