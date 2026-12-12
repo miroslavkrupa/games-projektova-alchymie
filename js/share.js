@@ -195,25 +195,32 @@ function shareModal() {
       ${SHARE.qr ? qrBox() : ''}
       <p class="hint">${tr('Rozehraný projekt v kódu není, ten dohraj tam, kde jsi ho začal(a).')}</p>` : ''}`;
   const pv = SHARE.preview;
-  const receive = `
-    <p>${tr('Vlož kód nebo odkaz z jiného zařízení. Postup z kódu se <b>sloučí</b> s postupem v tomto zařízení: zůstanou vyšší rekordy a hvězdy, atlas a odznaky se spojí. O nic nepřijdeš.')}</p>
+  // Načtený kód a výsledek sloučení jsou nahoře, aby na telefonu nezůstaly schované pod okrajem okna.
+  const receive = SHARE.merged ? `
+    <div class="code-preview done" role="status">
+      <p class="form-msg good">${ic('fajfka')} ${SHARE.merged}</p>
+      <div class="actions left">
+        <button class="btn primary" data-action="closeModal">${tr('Hotovo')}</button>
+        <button class="btn ghost" data-action="shareAgain">${tr('Nahrát další kód')}</button>
+      </div>
+    </div>` : pv ? `
+    <div class="code-preview">
+      <h3>${tr('Načtený postup')}</h3>
+      <p><b>${pv.name ? escHtml(pv.name) : tr('(bez jména)')}</b>${pv.t ? ` · ${tr('kód vytvořen {when}', { when: fmtDate(pv.t, true) })}` : ''}</p>
+      <p>${summaryLine(progressSummary(pv.p))}</p>
+      <p class="hint">${tr('Postup se sloučí s postupem v tomto zařízení: zůstanou vyšší rekordy a hvězdy, atlas a odznaky se spojí. O nic nepřijdeš.')}</p>
+      <div class="actions left">
+        <button class="btn primary" data-action="shareMerge">${tr('Sloučit s postupem v tomto zařízení')}</button>
+        ${isTeacherBrowser() ? `<button class="btn" data-action="shareToClass">${ic('tym')} ${tr('Přidat do kontroly postupu (učitel)')}</button>` : ''}
+        <button class="btn ghost" data-action="shareAgain">${tr('Zrušit')}</button>
+      </div>
+    </div>` : `
+    ${SHARE.error ? `<p class="form-msg bad" role="alert">${ic('bad')} ${SHARE.error}</p>` : ''}
+    <p>${tr('Naskenuj QR kód, nebo vlož kód či odkaz z jiného zařízení. Postup z kódu se <b>sloučí</b> s postupem v tomto zařízení, o nic nepřijdeš.')}</p>
+    <div class="actions left"><button class="btn primary" data-action="scan" data-val="share">${ic('qr')} ${tr('Naskenovat QR kód')}</button></div>
     <label class="field"><span>${tr('Kód postupu')}</span>
       <textarea class="code-area" rows="4" data-bind="shareInput" placeholder="PA1-…">${escHtml(SHARE.input)}</textarea></label>
-    <div class="actions left">
-      <button class="btn primary" data-action="shareLoad">${ic('lupa')} ${tr('Načíst kód')}</button>
-      <button class="btn" data-action="scan" data-val="share">${ic('qr')} ${tr('Naskenovat QR kód')}</button>
-    </div>
-    ${SHARE.error ? `<p class="form-msg bad" role="alert">${ic('bad')} ${SHARE.error}</p>` : ''}
-    ${pv ? `
-      <div class="code-preview">
-        <p><b>${pv.name ? escHtml(pv.name) : tr('(bez jména)')}</b>${pv.t ? ` · ${tr('kód vytvořen {when}', { when: fmtDate(pv.t, true) })}` : ''}</p>
-        <p>${summaryLine(progressSummary(pv.p))}</p>
-        <div class="actions left">
-          <button class="btn primary" data-action="shareMerge">${tr('Sloučit s postupem v tomto zařízení')}</button>
-          ${isTeacherBrowser() ? `<button class="btn" data-action="shareToClass">${ic('tym')} ${tr('Přidat do kontroly postupu (učitel)')}</button>` : ''}
-        </div>
-      </div>` : ''}
-    ${SHARE.merged ? `<p class="form-msg good" role="status">${ic('fajfka')} ${SHARE.merged}</p>` : ''}`;
+    <div class="actions left"><button class="btn" data-action="shareLoad">${ic('lupa')} ${tr('Načíst kód')}</button></div>`;
   return modal(`${ic('sponka')} ${tr('Přenos a sdílení postupu')}`, `
     <div class="tabs">${tabs}</div>
     ${SHARE.tab === 'send' ? send : receive}`);
@@ -233,6 +240,19 @@ async function copyText(text) {
 
 /** Kód z prvního výskytu v textu (uživatel může vložit celý odkaz nebo e-mail). */
 const findCodes = text => [...new Set(String(text).match(CODE_RE) || [])];
+
+/** Sloučí načtený kód do tohoto zařízení a připraví zprávu, co přibylo. */
+function mergeEntry(entry) {
+  const d = mergeProgress(entry.p);
+  const parts = [
+    d.stars ? `+${d.stars} ★` : '',
+    d.projects ? tr('nové projekty: {n}', { n: d.projects }) : '',
+    d.atlas ? tr('nové vzorce: {n}', { n: d.atlas }) : '',
+    d.badges ? tr('nové odznaky: {n}', { n: d.badges }) : '',
+  ].filter(Boolean);
+  SHARE.merged = parts.length ? tr('Postup je sloučený. Přibylo: {what}.', { what: parts.join(', ') }) : tr('Postup je sloučený. Nic nového v kódu nebylo.');
+  SHARE.preview = null; SHARE.input = ''; SHARE.code = ''; SHARE.error = '';
+}
 
 async function loadSharedCode() {
   SHARE.preview = null; SHARE.error = ''; SHARE.merged = null;
@@ -304,9 +324,11 @@ async function handleScan(text, status) {
   const codes = findCodes(text);
   if (!codes.length) { status(tr('Tohle není QR kód s postupem.'), true); return false; }
   if (SCAN.mode !== 'teacher') {
+    // Hráč si o nahrání řekl tlačítkem, takže se postup po přečtení rovnou sloučí.
     closeScanner();
-    S.modal = 'share'; SHARE.tab = 'receive'; SHARE.input = codes[0];
-    loadSharedCode();
+    S.modal = 'share'; SHARE.tab = 'receive'; SHARE.preview = null; SHARE.merged = null; SHARE.input = '';
+    try { mergeEntry(await decodeCode(codes[0])); SHARE.error = ''; } catch (err) { SHARE.error = codeError(err); }
+    render();
     return true;
   }
   // Učitel skenuje jednoho studenta za druhým, okno zůstává otevřené.
@@ -651,7 +673,7 @@ const isTeacherBrowser = () => { try { return localStorage.getItem(CLASS_KEY) !=
 // ---------- Akce (game.js je přidá do ACTIONS) ----------
 
 const SHARE_ACTIONS = {
-  share() { S.modal = 'share'; SHARE.copied = ''; },
+  share() { S.modal = 'share'; SHARE.copied = ''; SHARE.merged = null; },
   shareTab({ val }) { SHARE.tab = val; SHARE.copied = ''; },
   shareMake() {
     SHARE.name = SHARE.name.replace(/\s+/g, ' ').trim();
@@ -669,18 +691,8 @@ const SHARE_ACTIONS = {
   shareQr() { SHARE.qr = !SHARE.qr; },
   scan({ val }) { openScanner(val); },
   scanClose() { closeScanner(); },
-  shareMerge() {
-    if (!SHARE.preview) return;
-    const d = mergeProgress(SHARE.preview.p);
-    const parts = [
-      d.stars ? `+${d.stars} ★` : '',
-      d.projects ? tr('nové projekty: {n}', { n: d.projects }) : '',
-      d.atlas ? tr('nové vzorce: {n}', { n: d.atlas }) : '',
-      d.badges ? tr('nové odznaky: {n}', { n: d.badges }) : '',
-    ].filter(Boolean);
-    SHARE.merged = parts.length ? tr('Postup je sloučený. Přibylo: {what}.', { what: parts.join(', ') }) : tr('Postup je sloučený. Nic nového v kódu nebylo.');
-    SHARE.preview = null; SHARE.input = ''; SHARE.code = '';
-  },
+  shareMerge() { if (SHARE.preview) mergeEntry(SHARE.preview); },
+  shareAgain() { SHARE.preview = null; SHARE.merged = null; SHARE.error = ''; SHARE.input = ''; },
   shareToClass() {
     if (!SHARE.preview) return;
     const r = addToClass([SHARE.preview]);
@@ -735,7 +747,7 @@ for (const type of ['input', 'change']) {
   });
 }
 
-/** Odkaz s kódem (#postup=PA1-…) otevře dialog s náhledem postupu. Volá se po startu hry. */
+/** Odkaz s kódem (#postup=PA1-…) otevře dialog s náhledem postupu. Volá se po startu hry i při změně adresy v otevřené hře. */
 function openSharedLink() {
   const m = /[#&]postup=(PA1-[A-Za-z0-9_-]+)/.exec(location.hash);
   if (!m) return;
@@ -745,3 +757,5 @@ function openSharedLink() {
   SHARE.input = m[1];
   loadSharedCode();
 }
+// Hra už může být v panelu otevřená: odkaz z QR pak změní jen část adresy za # a stránka se nenačte znovu.
+addEventListener('hashchange', openSharedLink);

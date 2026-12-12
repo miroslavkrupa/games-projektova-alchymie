@@ -998,6 +998,9 @@ h1 { font-size: 2.5rem; }
 .form-msg.bad { color: var(--bad); }
 .code-preview { background: var(--bg); border: 2px dashed var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; }
 .code-preview p { margin: 4px 0; }
+.code-preview h3 { margin: 0 0 6px; }
+.code-preview.done { border-style: solid; border-color: var(--good); }
+.code-preview .actions { margin-bottom: 0; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .chip-row .btn .ic { width: 1.15em; height: 1.15em; }
 .task-levels { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 8px 0 4px; }

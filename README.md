@@ -273,7 +273,8 @@ učiteli ke kontrole. Vše běží v prohlížeči, bez serveru a bez účtů.
   jako CSV. Seznam studentů zůstává jen v prohlížeči učitele (`projektova-alchymie-trida`).
 - **QR kód:** vytvořený kód jde zobrazit jako QR (**Zobrazit QR kód**) a v druhém zařízení načíst
   fotoaparátem (**Nahrát kód → Naskenovat QR kód**, učitel má stejné tlačítko v Kontrole postupu a může
-  skenovat studenty jednoho po druhém). Na webu QR obsahuje odkaz, takže ho přečte i běžný fotoaparát
+  skenovat studenty jednoho po druhém). Po naskenování ve hře se postup rovnou sloučí; odkaz z QR
+  (běžný fotoaparát) nejdřív ukáže náhled s tlačítkem ke sloučení. Na webu QR obsahuje odkaz, takže ho přečte i běžný fotoaparát
   telefonu. Obraz z kamery se zpracuje jen v prohlížeči. Kamera funguje jen na zabezpečené adrese
   (https nebo localhost). Kód s velkým postupem dá hustý QR, který musí zabrat většinu obrazu.
 - **Co kód obsahuje:** jméno, čas vytvoření, rekordy a hvězdy projektů, atlas, odznaky a historii
