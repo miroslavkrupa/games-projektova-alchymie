@@ -265,9 +265,8 @@ učiteli ke kontrole. Vše běží v prohlížeči, bez serveru a bez účtů.
   studentů (klidně celý text e-mailů, kódy se v něm najdou) a vidí tabulku třídy: pozici, hvězdy,
   dohrané projekty, odznaky, vzorce, poslední hru a u každého projektu nejlepší hvězdy a body. Detail
   ukáže historii her. V **Zadání cvičení** nastaví, kolik projektů které úrovně mají studenti
-  dohrát (např. 1 základní a 1 náročný), případně vybere konkrétní projekty; platí obojí zároveň.
-  K tomu potřebný počet hvězd a volitelně datum, od kdy se hry počítají. Tabulka u každého ukáže
-  splněno, nebo nesplněno, a rozpis po částech. Tabulku jde stáhnout
+  dohrát (např. 1 základní a 1 náročný) a na kolik hvězd. Zaškrtnutím jde počítat jen hry odehrané
+  od zvoleného data. Tabulka u každého ukáže splněno, nebo nesplněno, a rozpis po úrovních. Tabulku jde stáhnout
   jako CSV. Seznam studentů zůstává jen v prohlížeči učitele (`projektova-alchymie-trida`).
 - **Co kód obsahuje:** jméno, čas vytvoření, rekordy a hvězdy projektů, atlas, odznaky a historii
   posledních 50 her (projekt, čas, body, hvězdy, selhání). Je zkomprimovaný a má kontrolní součet,

@@ -247,7 +247,8 @@ const getClass = () => {
   const d = loadJSON(CLASS_KEY, null) || {};
   const task = d.task || {};
   return { list: Array.isArray(d.list) ? d.list : [],
-    task: { ids: [], min: 0, from: '', ...task, counts: { normal: 0, hard: 0, insane: 0, ...(task.counts || {}) } } };
+    task: { min: task.min || 0, from: task.from || '', useFrom: task.useFrom ?? !!task.from,
+      counts: { normal: 0, hard: 0, insane: 0, ...(task.counts || {}) } } };
 };
 const saveClass = cls => saveJSON(CLASS_KEY, cls);
 const studentKey = e => (e.name ? e.name.toLowerCase() : `#${e.t}`);
@@ -289,36 +290,31 @@ async function teacherAdd() {
 // Úrovně pro zadání „kolik projektů které úrovně“: klíč, ikona, název.
 const TASK_LEVELS = [['normal', 'zakladni', () => tr('Základní úroveň')], ['hard', 'narocna', () => tr('Náročná úroveň')], ['insane', 'velmiobtizna', () => tr('Velmi obtížná úroveň')]];
 const scLevel = sc => sc.level || 'normal';
-const taskActive = task => task.ids.length > 0 || TASK_LEVELS.some(([lv]) => task.counts[lv] > 0);
+const taskActive = task => TASK_LEVELS.some(([lv]) => task.counts[lv] > 0);
+/** Datum, od kterého se hry počítají (jen když je zaškrtnuté a vyplněné). */
+const taskFromDate = task => (task.useFrom && task.from ? task.from : '');
 
 /**
- * Splnění zadání. Zadání má dvě části, platí obě zároveň:
- * - konkrétní projekty (task.ids), každý dohraný aspoň na task.min hvězd,
- * - počty projektů podle úrovně (task.counts), např. 1 základní a 1 náročný, taky aspoň na task.min hvězd.
- * S datem (task.from) se počítají jen hry z historie odehrané od toho dne.
+ * Splnění zadání: kolik projektů které úrovně (task.counts, např. 1 základní a 1 náročný) student
+ * dohrál aspoň na task.min hvězd. Se zapnutým datem se počítají jen hry z historie odehrané od toho dne.
  */
 function taskCheck(p, task) {
   if (!taskActive(task)) return null;
-  const from = task.from ? new Date(`${task.from}T00:00`).getTime() : 0;
+  const day = taskFromDate(task);
+  const from = day ? new Date(`${day}T00:00`).getTime() : 0;
   const ok = id => (from
     ? p.h.some(x => x.id === id && x.at >= from && x.stars >= task.min)
     : task.min ? (p.st[id] ?? -1) >= task.min : p.st[id] !== undefined || p.rec[id] > 0 || p.h.some(x => x.id === id));
   const passed = new Set(SCENARIOS.filter(sc => ok(sc.id)).map(sc => sc.id));
-  const done = task.ids.filter(id => passed.has(id));
   const levels = TASK_LEVELS.filter(([lv]) => task.counts[lv] > 0).map(([lv, , label]) => ({ lv, label: label(), need: task.counts[lv],
     have: SCENARIOS.filter(sc => scLevel(sc) === lv && passed.has(sc.id)).length }));
-  const of = task.ids.length + levels.reduce((n, l) => n + l.need, 0);
-  const score = done.length + levels.reduce((n, l) => n + Math.min(l.have, l.need), 0);
-  return { done, passed, levels, score, of, ok: score === of };
+  const of = levels.reduce((n, l) => n + l.need, 0);
+  const score = levels.reduce((n, l) => n + Math.min(l.have, l.need), 0);
+  return { passed, levels, score, of, ok: score === of };
 }
 
 /** Slovní rozpis splnění zadání (do detailu, nápovědy u buňky a CSV). */
-function taskBreakdown(t, task) {
-  return [
-    ...task.ids.map(id => `${SCENARIOS.find(sc => sc.id === id).name}: ${t.done.includes(id) ? tr('ano') : tr('ne')}`),
-    ...t.levels.map(l => `${l.label}: ${Math.min(l.have, l.need)}/${l.need}`),
-  ].join(' · ');
-}
+const taskBreakdown = t => t.levels.map(l => `${l.label}: ${Math.min(l.have, l.need)}/${l.need}`).join(' · ');
 
 /** Shodné hry mezi studenty (stejný projekt ve stejné milisekundě) = nejspíš zkopírovaný kód. */
 function sharedGames(list) {
@@ -370,15 +366,14 @@ function teacherScreen() {
     const cells = SCENARIOS.map(sc => {
       const st = e.p.st[sc.id];
       const rec = e.p.rec[sc.id] || 0;
-      const cls2 = task.ids.includes(sc.id) ? (t.done.includes(sc.id) ? 'task done' : 'task miss')
-        : t && task.counts[scLevel(sc)] > 0 && t.passed.has(sc.id) ? 'task done' : '';
+      const cls2 = t && task.counts[scLevel(sc)] > 0 && t.passed.has(sc.id) ? 'task done' : '';
       return `<td class="tc-proj ${cls2}">${st !== undefined ? `<b>${st}★</b><small>${rec}</small>` : rec ? `<small>${rec}</small>` : '<span class="none">·</span>'}</td>`;
     }).join('');
     return `
       <tr class="${TEACH.open === key ? 'open' : ''}">
         <th scope="row">${e.name ? escHtml(e.name) : tr('(bez jména)')}
           ${dup ? `<div class="tc-warn">${ic('ok')} ${tr('Shodné hry s: {who}', { who: dup.map(d => `${escHtml(d.name)} (${d.n})`).join(', ') })}</div>` : ''}</th>
-        <td class="tc-task ${t ? (t.ok ? 'done' : 'miss') : ''}" ${t ? `title="${escHtml(taskBreakdown(t, task))}"` : ''}>${t ? `${t.ok ? ic('fajfka') : ic('krizek')} ${t.score}/${t.of}` : '–'}</td>
+        <td class="tc-task ${t ? (t.ok ? 'done' : 'miss') : ''}" ${t ? `title="${escHtml(taskBreakdown(t))}"` : ''}>${t ? `${t.ok ? ic('fajfka') : ic('krizek')} ${t.score}/${t.of}` : '–'}</td>
         <td>${s.rank}</td>
         <td class="num">${s.total}</td>
         <td class="num">${s.played}/${SCENARIOS.length}</td>
@@ -388,14 +383,14 @@ function teacherScreen() {
         ${cells}
         <td class="tc-act"><button class="btn ghost" data-action="teacherOpen" data-id="${escHtml(key)}">${TEACH.open === key ? tr('Skrýt') : tr('Detail')}</button><button class="btn ghost" data-action="teacherRemove" data-id="${escHtml(key)}" aria-label="${tr('Odebrat studenta')}" title="${tr('Odebrat studenta')}">${ic('zavrit')}</button></td>
       </tr>
-      ${TEACH.open === key ? teacherDetail(e, span, t && taskBreakdown(t, task)) : ''}`;
+      ${TEACH.open === key ? teacherDetail(e, span, t && taskBreakdown(t)) : ''}`;
   }).join('');
   const active = taskActive(task);
   const done = active ? list.filter(e => taskCheck(e.p, task).ok).length : 0;
   const taskBox = `
     <div class="card">
       <h3>${ic('cil')} ${tr('Zadání cvičení')}</h3>
-      <p class="hint">${tr('Zadej, kolik projektů které úrovně mají studenti dohrát, případně vyber konkrétní projekty. Platí obojí zároveň. Tabulka pak u každého ukáže, jestli zadání splnil.')}</p>
+      <p class="hint">${tr('Zadej, kolik projektů které úrovně mají studenti dohrát a na kolik hvězd. Tabulka pak u každého ukáže, jestli zadání splnil.')}</p>
       <h4>${tr('Počet projektů podle úrovně')}</h4>
       <div class="task-levels">${TASK_LEVELS.map(([lv, icon, label]) => {
     const n = task.counts[lv];
@@ -405,15 +400,15 @@ function teacherScreen() {
           <b aria-live="polite">${n}</b>
           <button class="btn sm" data-action="taskCount" data-id="${lv}" data-val="1" aria-label="${tr('Přidat')}" ${n >= max ? 'disabled' : ''}>+</button></span>`;
   }).join('')}</div>
-      <h4>${tr('Konkrétní projekty')}</h4>
-      <div class="chip-row">${SCENARIOS.map(sc => `<button class="btn toggle sm ${task.ids.includes(sc.id) ? 'on' : ''}" data-action="taskProject" data-id="${sc.id}" aria-pressed="${task.ids.includes(sc.id)}">${sc.icon} ${sc.name}</button>`).join('')}</div>
       <div class="task-opts">
         <span class="field-label">${tr('Potřeba:')}</span>
         ${MIN_LABELS().map((l, i) => `<button class="btn toggle sm ${task.min === i ? 'on' : ''}" data-action="taskMin" data-val="${i}" aria-pressed="${task.min === i}">${l}</button>`).join('')}
-        <label class="field inline"><span>${tr('Jen hry odehrané od (nepovinné):')}</span><input type="date" data-bind="taskFrom" data-rerender="1" value="${escHtml(task.from)}"></label>
-        ${task.from ? `<button class="btn ghost sm" data-action="taskClearFrom">${ic('zavrit')} ${tr('Zrušit datum')}</button>` : ''}
       </div>
-      ${task.from ? `<p class="hint">${tr('S datem se hodnotí jen historie her v kódu, tedy posledních {n} her studenta.', { n: HISTORY_MAX })}</p>` : ''}
+      <div class="task-opts">
+        <button class="btn ghost check-btn" data-action="taskUseFrom" role="checkbox" aria-checked="${task.useFrom}">${ic(task.useFrom ? 'box-vybrano' : 'box')} ${tr('Počítat jen hry odehrané od data')}</button>
+        ${task.useFrom ? `<label class="field inline"><span class="sr">${tr('Datum')}</span><input type="date" data-bind="taskFrom" data-rerender="1" value="${escHtml(task.from)}"></label>` : ''}
+      </div>
+      ${taskFromDate(task) ? `<p class="hint">${tr('S datem se hodnotí jen historie her v kódu, tedy posledních {n} her studenta.', { n: HISTORY_MAX })}</p>` : ''}
     </div>`;
   const table = list.length ? `
     <div class="card">
@@ -432,7 +427,7 @@ function teacherScreen() {
             <th scope="col">${tr('Student')}</th><th scope="col">${tr('Zadání')}</th><th scope="col">${tr('Pozice')}</th>
             <th scope="col" class="num" title="${tr('Hvězdy celkem')}">★</th><th scope="col" class="num">${tr('Projekty')}</th>
             <th scope="col" class="num">${tr('Odznaky')}</th><th scope="col" class="num">${tr('Vzorce')}</th><th scope="col">${tr('Poslední hra')}</th>
-            ${SCENARIOS.map(sc => `<th scope="col" class="tc-proj ${task.ids.includes(sc.id) || task.counts[scLevel(sc)] > 0 ? 'task' : ''}" title="${escHtml(sc.name)}"><span class="tc-ico">${sc.icon}</span><span class="sr">${sc.name}</span></th>`).join('')}
+            ${SCENARIOS.map(sc => `<th scope="col" class="tc-proj ${task.counts[scLevel(sc)] > 0 ? 'task' : ''}" title="${escHtml(sc.name)}"><span class="tc-ico">${sc.icon}</span><span class="sr">${sc.name}</span></th>`).join('')}
             <th scope="col"><span class="sr">${tr('Akce')}</span></th>
           </tr></thead>
           <tbody>${rows}</tbody>
@@ -468,7 +463,7 @@ function classCsv() {
     const s = progressSummary(e.p);
     const t = taskCheck(e.p, cls.task);
     const dup = shared.get(studentKey(e));
-    return [e.name, fmtDate(e.t, true), t ? (t.ok ? tr('ano') : tr('ne')) : '', t ? `${t.score}/${t.of}` : '', t ? taskBreakdown(t, cls.task) : '', s.rank, s.total, s.played,
+    return [e.name, fmtDate(e.t, true), t ? (t.ok ? tr('ano') : tr('ne')) : '', t ? `${t.score}/${t.of}` : '', t ? taskBreakdown(t) : '', s.rank, s.total, s.played,
       s.badges, s.atlas, s.last ? fmtDate(s.last) : '', ...SCENARIOS.flatMap(sc => [e.p.st[sc.id] ?? '', e.p.rec[sc.id] ?? '']),
       dup ? tr('Shodné hry s: {who}', { who: dup.map(d => `${d.name} (${d.n})`).join(', ') }) : ''];
   });
@@ -555,18 +550,19 @@ const SHARE_ACTIONS = {
   teacherCancelClear() { TEACH.confirmClear = false; },
   teacherClear() { const cls = getClass(); cls.list = []; saveClass(cls); TEACH.confirmClear = false; TEACH.open = null; TEACH.msg = ''; },
   teacherCsv() { downloadText(tr('kontrola-postupu.csv'), classCsv(), 'text/csv;charset=utf-8'); },
-  taskProject({ id }) {
-    const cls = getClass();
-    cls.task.ids = cls.task.ids.includes(id) ? cls.task.ids.filter(x => x !== id) : SCENARIOS.map(sc => sc.id).filter(x => x === id || cls.task.ids.includes(x));
-    saveClass(cls);
-  },
   taskCount({ id, val }) {
     const cls = getClass();
     const max = SCENARIOS.filter(sc => scLevel(sc) === id).length;
     cls.task.counts[id] = Math.max(0, Math.min(max, (cls.task.counts[id] || 0) + +val));
     saveClass(cls);
   },
-  taskClearFrom() { const cls = getClass(); cls.task.from = ''; saveClass(cls); },
+  taskUseFrom() {
+    const cls = getClass();
+    cls.task.useFrom = !cls.task.useFrom;
+    // Při zapnutí se předvyplní dnešek, ať je hned vidět, od kdy se počítá.
+    if (cls.task.useFrom && !cls.task.from) { const d = new Date(); cls.task.from = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    saveClass(cls);
+  },
   taskMin({ val }) { const cls = getClass(); cls.task.min = +val; saveClass(cls); },
 };
 
