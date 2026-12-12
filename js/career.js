@@ -18,17 +18,20 @@ const getEarned = () => loadJSON(BADGES_KEY, {});
 
 // ---------- Souhrn napříč hrami ----------
 
-function careerStats() {
-  const stars = Object.fromEntries(SCENARIOS.map(sc => [sc.id, getStars(sc.id)]));
+/** Souhrn postupu. Bez parametru čte postup z tohoto prohlížeče, jinak počítá z předaného postupu (kód od jiného hráče). */
+function careerStats(p = null) {
+  const stars = Object.fromEntries(SCENARIOS.map(sc => [sc.id, p ? p.st[sc.id] ?? null : getStars(sc.id)]));
   const st = id => stars[id] ?? 0;
+  const rec = id => (p ? p.rec[id] || 0 : getRecord(id));
   const ofLevel = lv => SCENARIOS.filter(sc => (sc.level || 'normal') === lv);
-  const atlas = getAtlas();
-  const hist = getHistory();
+  const atlas = p ? p.at : getAtlas();
+  const hist = p ? p.h : getHistory();
   return {
-    stars, st, ofLevel, hist,
+    stars, st, rec, ofLevel, hist,
+    hardOpen: p ? SCENARIOS.some(sc => !sc.level && rec(sc.id) >= HARD_UNLOCK_SCORE) : hardUnlocked(),
     total: sum(SCENARIOS, sc => st(sc.id)),
-    patterns: PATTERNS.filter(p => p.type === 'pattern' && atlas.includes(p.id)).length,
-    antis: PATTERNS.filter(p => p.type === 'anti' && atlas.includes(p.id)).length,
+    patterns: PATTERNS.filter(x => x.type === 'pattern' && atlas.includes(x.id)).length,
+    antis: PATTERNS.filter(x => x.type === 'anti' && atlas.includes(x.id)).length,
     atlas: atlas.length,
   };
 }
@@ -42,7 +45,7 @@ const RANKS = [
     need: [c => ({ ok: c.total >= 3, text: tr('Celkem 3 ★'), have: `${Math.min(c.total, 3)}/3` })] },
   { name: tr('Projektový manažer'), skill: tr('Složíš mix praktik, který sedí na kontext projektu a nepadá do pastí.'),
     need: [c => ({ ok: c.total >= 8, text: tr('Celkem 8 ★'), have: `${Math.min(c.total, 8)}/8` }),
-      () => ({ ok: hardUnlocked(), text: tr('Odemčená náročná úroveň') })] },
+      c => ({ ok: c.hardOpen, text: tr('Odemčená náročná úroveň') })] },
   { name: tr('Senior PM'), skill: tr('Když se svět kolem projektu změní, přizpůsobíš řízení – metodika pro tebe není dogma.'),
     need: [c => ({ ok: c.total >= 15, text: tr('Celkem 15 ★'), have: `${Math.min(c.total, 15)}/15` }),
       c => { const n = c.ofLevel('normal').filter(sc => c.st(sc.id) >= 2).length; const all = c.ofLevel('normal').length;

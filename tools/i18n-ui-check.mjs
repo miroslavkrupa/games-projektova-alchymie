@@ -7,7 +7,7 @@ import { ROOT } from './i18n-lib.mjs';
 
 const lang = process.argv[2] || 'en';
 const dict = JSON.parse(readFileSync(path.join(ROOT, `i18n/${lang}/ui.json`), 'utf8'));
-const files = ['js/game.js', 'js/fx.js', 'js/career.js', 'js/icons.js'];
+const files = ['js/game.js', 'js/fx.js', 'js/career.js', 'js/share.js', 'js/icons.js'];
 const keys = new Set();
 for (const f of files) {
   const src = readFileSync(path.join(ROOT, f), 'utf8');

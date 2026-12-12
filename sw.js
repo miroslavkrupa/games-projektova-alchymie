@@ -2,7 +2,7 @@
 // Strategie: nejdřív síť (hráč má vždy nejnovější verzi), bez sítě se použije uložená kopie.
 // Seznam OFFLINE_FILES musí obsahovat všechny soubory hry; hlídá to tools/build-zip.sh.
 // VERSION stačí zvýšit při změně seznamu souborů (obsah souborů se obnovuje sám při hraní online).
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `projektova-alchymie-${VERSION}`;
 const OFFLINE_FILES = [
   './',
@@ -32,6 +32,7 @@ const OFFLINE_FILES = [
   'js/icons.js',
   'js/fx.js',
   'js/career.js',
+  'js/share.js',
   'js/game.js',
 ];
 const NETWORK_TIMEOUT = 4000; // pomalá síť: po 4 s se použije uložená kopie

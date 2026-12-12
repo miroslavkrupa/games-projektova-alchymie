@@ -160,6 +160,7 @@ na úvodu stačí kliknout na *Pokračovat*.
 - `js/lang/en.js` – anglický překlad, generovaný z `i18n/en/` (neupravovat ručně)
 - `i18n/`, `tools/i18n-*.mjs` – zdrojové překlady a nástroje (viz `i18n/README.md`)
 - `js/career.js` – kariéra a odznaky: hodnosti (`RANKS`), odznaky (`BADGES`), historie her a Životopis
+- `js/share.js` – kód postupu: přenos postupu mezi zařízeními a obrazovka Kontrola postupu pro učitele
 - `js/game.js` – herní logika, vykreslování a ukládání rozehrané hry
 
 ### Jak přidat obsah
@@ -249,6 +250,28 @@ vynutit parametrem `?lang=en`.
   3. `node tools/i18n-check.mjs en` a `node tools/i18n-ui-check.mjs` ověří úplnost.
   4. `node tools/i18n-build.mjs en` sestaví `js/lang/en.js`.
 - Chybí-li překlad, zobrazí se český text, takže hra nikdy nespadne.
+
+## Přenos postupu a kontrola pro učitele
+
+Postup je uložený jen v prohlížeči. Mezi zařízeními ho přenese **kód postupu** a stejný kód slouží
+učiteli ke kontrole. Vše běží v prohlížeči, bez serveru a bez účtů.
+
+- **Hráč:** na úvodní obrazovce **Přenést nebo sdílet postup** → vyplní jméno → **Vytvořit kód**.
+  Kód (začíná `PA1-`) nebo odkaz s kódem pošle učiteli, nebo ho v jiném zařízení vloží do záložky
+  **Nahrát kód**. Postup se tam **sloučí** s místním: zůstanou vyšší rekordy a hvězdy, atlas a odznaky
+  se sjednotí, historie her se spojí. Rozehraný projekt se nepřenáší.
+- **Učitel:** na úvodní obrazovce **Kontrola postupu (pro učitele)**. Vloží kódy nebo odkazy od
+  studentů (klidně celý text e-mailů, kódy se v něm najdou) a vidí tabulku třídy: pozici, hvězdy,
+  dohrané projekty, odznaky, vzorce, poslední hru a u každého projektu nejlepší hvězdy a body. Detail
+  ukáže historii her. V **Zadání cvičení** vybere projekty, potřebný počet hvězd a případně datum,
+  od kdy se hry počítají, a tabulka u každého ukáže splněno, nebo nesplněno. Tabulku jde stáhnout
+  jako CSV. Seznam studentů zůstává jen v prohlížeči učitele (`projektova-alchymie-trida`).
+- **Co kód obsahuje:** jméno, čas vytvoření, rekordy a hvězdy projektů, atlas, odznaky a historii
+  posledních 50 her (projekt, čas, body, hvězdy, selhání). Je zkomprimovaný a má kontrolní součet,
+  takže překlep nebo ruční úprava ho rozbije. Při čtení se z něj berou jen známá id a čísla.
+- **Omezení:** kontrolní součet není podpis. Kdo si přečte `js/share.js`, kód postupu vyrobit dokáže.
+  Tabulka aspoň označí studenty se shodnými hrami (stejný projekt ve stejné milisekundě), tedy
+  přeposlaný nebo sloučený cizí kód. Kde na výsledku záleží, je potřeba ověřování na serveru.
 
 ## Hraní bez internetu
 

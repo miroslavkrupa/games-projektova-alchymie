@@ -1391,6 +1391,7 @@ const ACTIONS = {
   career() { S.modal = S.modal === 'career' ? null : 'career'; },
   lang({ val }) { setLanguage(val); },
   closeModal() { S.modal = null; },
+  ...SHARE_ACTIONS,
   replay() { startScenario(S.sc.id); },
   restart() { newGame(); },
   resume() {
@@ -1433,10 +1434,10 @@ document.addEventListener('keydown', e => {
 // ---------- Vykreslování ----------
 
 function render() {
-  const screens = { intro, brief, sort, toolbox, kickoff, end, event, shift, diagnose, epilog,
+  const screens = { intro, brief, sort, toolbox, kickoff, end, event, shift, diagnose, epilog, teacher: teacherScreen,
     plan: () => (isPhased() ? ganttPlan() : plan()),
     review: () => (isPhased() ? phaseReview() : review()) };
-  const showHud = !['intro', 'brief', 'end', 'epilog'].includes(S.screen);
+  const showHud = !['intro', 'brief', 'end', 'epilog', 'teacher'].includes(S.screen);
   app.innerHTML = `
     ${header()}
     ${showHud ? hud() : ''}
@@ -1444,6 +1445,7 @@ function render() {
     ${S.modal === 'glossary' ? glossaryModal() : ''}
     ${S.modal === 'atlas' ? atlasModal() : ''}
     ${S.modal === 'career' ? careerModal() : ''}
+    ${S.modal === 'share' ? shareModal() : ''}
   `;
   animateHud();
   saveGame();
@@ -1625,6 +1627,7 @@ function intro() {
       ? tr('Žádné nápovědy, mlha v reportech, stakeholdeři, kteří chtějí každý něco jiného, konkrétní lidé, kteří se unaví nebo odejdou, rutina převlečená za projekt – a na konci se ukáže, co z projektu zbylo po roce.')
       : tr('Odemkne se, až v kterémkoli projektu náročné úrovně dosáhneš alespoň {n} bodů. Bez nápověd, s mlhou v reportech, se stakeholdery, lidmi a tím, co z projektu zbude po roce.', { n: INSANE_UNLOCK_SCORE }))}
     <div class="project-list">${SCENARIOS.filter(sc => sc.level === 'insane').map(row).join('')}</div>
+    ${shareBox()}
     ${offlineBox()}
     ${progressReset()}`;
 }
@@ -2661,3 +2664,4 @@ document.title = tr('Projektová alchymie – namíchej správné řízení pro 
 document.querySelector('meta[name=description]')?.setAttribute('content', tr('Výuková hra o řízení projektů: poznej, jestli projekt potřebuje plán, agilitu, nebo hybrid, a namíchej správné praktiky.'));
 
 newGame();
+openSharedLink();

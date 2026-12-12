@@ -968,3 +968,75 @@ h1 { font-size: 2.5rem; }
   .stake small { display: none; }
   .bl-row .ops-btn, .bl-row .split-btn { align-self: flex-end; padding: 4px 10px; }
 }
+
+/* ---------- Přenos a kontrola postupu ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.share-box { border-style: solid; }
+.share-box + .offline-box { margin-top: 20px; }
+.actions.left { justify-content: flex-start; align-items: center; margin: 12px 0; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+.tabs .btn.toggle.on, .chip-row .btn.toggle.on, .task-opts .btn.toggle.on { background: var(--caution); color: var(--caution-ink); }
+.tabs .btn.toggle.on .ic, .chip-row .btn.toggle.on .ic { stroke: var(--caution-ink); }
+.btn.sm { padding: 6px 10px; font-size: .9rem; box-shadow: 2px 2px 0 var(--edge); }
+.field { display: block; margin: 12px 0; }
+.field > span, .field-label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 4px; }
+.field input, .field textarea {
+  font: inherit; color: var(--ink); background: var(--bg); width: 100%;
+  border: 2px solid var(--edge); border-radius: var(--radius); padding: 9px 12px;
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--caution); outline-offset: 1px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
+.field.inline { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 0 12px; }
+.field.inline > span { margin: 0; }
+.field.inline input { width: auto; padding: 5px 8px; }
+.code-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; font-size: .82rem !important; line-height: 1.4; word-break: break-all; resize: vertical; }
+.copied { color: var(--good); font-weight: 600; }
+.form-msg { font-weight: 600; margin: 10px 0; }
+.form-msg.good { color: var(--good); }
+.form-msg.bad { color: var(--bad); }
+.code-preview { background: var(--bg); border: 2px dashed var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0; }
+.code-preview p { margin: 4px 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip-row .btn .ic { width: 1.15em; height: 1.15em; }
+.task-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.task-opts .field-label { margin: 0 4px 0 0; }
+.tc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.tc-head h3 { margin: 0; }
+.tc-head .actions { margin: 0; }
+.tc-scroll { position: relative; overflow-x: auto; margin: 12px 0 4px; padding-bottom: 6px; }
+table.tc { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.tc th, .tc td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+.tc thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--edge); }
+.tc tbody th { font-weight: 700; white-space: normal; min-width: 150px; }
+/* Jméno studenta zůstává při vodorovném posunu tabulky vidět. */
+.tc tbody th, .tc thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 2px 0 0 var(--line); }
+.tc .num, .tc .tc-proj { text-align: center; }
+.tc .tc-proj { padding: 6px 5px; min-width: 40px; }
+.tc .tc-proj b { display: block; font-size: .88rem; }
+.tc .tc-proj small { display: block; color: var(--muted); font-size: .74rem; }
+.tc .tc-proj .none { color: var(--line); }
+.tc .tc-ico .ic { width: 1.5em; height: 1.5em; }
+.tc .tc-proj.task { background: var(--warn-soft); color: #2b2118; }
+.tc .tc-proj.task small { color: #5a4a3a; }
+.tc td.tc-proj.task.done { background: var(--good-soft); }
+.tc td.tc-proj.task.miss { background: var(--bad-soft); }
+.tc .tc-task { font-weight: 700; }
+.tc .tc-task.done { color: var(--good); }
+.tc .tc-task.miss { color: var(--bad); }
+.tc .tc-task .ic { stroke: currentColor; }
+.tc .tc-warn { font-weight: 600; font-size: .8rem; color: var(--bad); margin-top: 2px; }
+.tc .tc-act { text-align: right; }
+.tc .tc-act .btn { padding: 4px 8px; font-size: .88rem; }
+.tc tr.open > * { border-bottom-color: transparent; }
+.tc .tc-detail td { white-space: normal; background: var(--bg); padding: 10px 16px 16px; }
+/* Detail drží u levého okraje, i když je tabulka širší než obrazovka. */
+.tc-detail-in { position: sticky; left: 16px; width: max-content; max-width: min(640px, calc(100vw - 96px)); }
+/* Tabulka třídy má hodně sloupců, obrazovka učitele smí být širší než hra. */
+#app:has(.screen-teacher) { max-width: 1400px; }
+.tc-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tc-games li { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; }
+.tc-games .ic { width: 1.2em; height: 1.2em; vertical-align: -0.2em; }
+@media (max-width: 760px) {
+  .field.inline { margin: 8px 0 0; }
+  .tc-games li { grid-template-columns: 1fr; gap: 0; padding: 4px 0; border-bottom: 1px solid var(--line); }
+}
