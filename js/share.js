@@ -410,7 +410,8 @@ function teacherScreen() {
       <div class="task-opts">
         <span class="field-label">${tr('Potřeba:')}</span>
         ${MIN_LABELS().map((l, i) => `<button class="btn toggle sm ${task.min === i ? 'on' : ''}" data-action="taskMin" data-val="${i}" aria-pressed="${task.min === i}">${l}</button>`).join('')}
-        <label class="field inline"><span>${tr('Hry odehrané od:')}</span><input type="date" data-bind="taskFrom" data-rerender="1" value="${escHtml(task.from)}"></label>
+        <label class="field inline"><span>${tr('Jen hry odehrané od (nepovinné):')}</span><input type="date" data-bind="taskFrom" data-rerender="1" value="${escHtml(task.from)}"></label>
+        ${task.from ? `<button class="btn ghost sm" data-action="taskClearFrom">${ic('zavrit')} ${tr('Zrušit datum')}</button>` : ''}
       </div>
       ${task.from ? `<p class="hint">${tr('S datem se hodnotí jen historie her v kódu, tedy posledních {n} her studenta.', { n: HISTORY_MAX })}</p>` : ''}
     </div>`;
@@ -565,6 +566,7 @@ const SHARE_ACTIONS = {
     cls.task.counts[id] = Math.max(0, Math.min(max, (cls.task.counts[id] || 0) + +val));
     saveClass(cls);
   },
+  taskClearFrom() { const cls = getClass(); cls.task.from = ''; saveClass(cls); },
   taskMin({ val }) { const cls = getClass(); cls.task.min = +val; saveClass(cls); },
 };
 
