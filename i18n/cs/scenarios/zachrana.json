@@ -15,7 +15,7 @@
   "name": "Záchrana projektu v krizi",
   "tagline": "Přebíráš rozjetý projekt, který se rozpadá",
   "scope": "Nový systém pro likvidaci pojistných událostí: migrace dat ze starého systému k pevnému datu, nová aplikace pro likvidátory a výměna techniky na pobočkách.",
-  "intro": "Pojišťovna před třemi měsíci spustila projekt nového systému pro likvidaci škod. Předchozí projektová manažerka odešla a projekt přebíráš ty. Do ostré migrace zbývají čtyři sprinty – pak se starý systém vypne a smlouva s jeho dodavatelem končí.",
+  "intro": "Pojišťovna před třemi měsíci spustila projekt nového systému pro likvidaci škod. Předchozí projektová manažerka odešla a projekt přebíráš ty. Do ostré migrace zbývá osm týdnů – pak se starý systém vypne a smlouva s jeho dodavatelem končí.",
   "predWorld": "Migrace dat k pevnému datu, výměna techniky na pobočkách, smlouva s dodavatelem starého systému.",
   "agileWorld": "Aplikace pro likvidátory, která se ladí podle toho, jak se s ní skutečně pracuje.",
   "terms": {
@@ -251,7 +251,7 @@
       {
         "id": "ztracena_data",
         "title": "Zkušební migrace ztratila data",
-        "text": "Při zkušební migraci zmizela 3 % pojistných událostí. Do ostré migrace zbývají dva sprinty.",
+        "text": "Při zkušební migraci zmizela 3 % pojistných událostí. Do ostré migrace zbývají čtyři týdny.",
         "lesson": "Chyba v migraci dat se hledá v příčině (mapování), ne v ručním dopočítání. Jinak se vrátí v ostrém provozu.",
         "choices": [
           {
@@ -263,7 +263,7 @@
             "feedback": "Čísla sedí. Proč chyběla, nikdo neví."
           },
           {
-            "text": "Odložit ostrou migraci o sprint",
+            "text": "Odložit ostrou migraci o dva týdny",
             "feedback": "Čas na opravu je. Ředitel ale zuří."
           }
         ]

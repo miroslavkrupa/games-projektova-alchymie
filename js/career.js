@@ -134,7 +134,7 @@ const BADGES = [
     check: c => c.hist.filter(h => h.adapted).length >= 3 },
   { id: 'rozdel', cat: 'styl', icon: 'nuzky', name: tr('Rozděl a panuj'),
     hint: tr('Rozděl příliš velkou položku a dodej všechny její části.'),
-    lesson: tr('Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Malé kusy jdou dodat i ověřit.'),
+    lesson: tr('Co se nevejde do jednoho sprintu nebo etapy, nedodáš nikdy celé. Malé kusy jdou dodat i ověřit.'),
     check: (c, g) => { const groups = [...new Set(g.backlog.filter(b => b.splitOf).map(b => b.splitOf))];
       return groups.some(id => g.backlog.filter(b => b.splitOf === id).every(b => b.done)); } },
   { id: 'hypoteza', cat: 'styl', icon: 'zkumavka', name: tr('Hypotéza ověřena'),

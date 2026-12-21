@@ -147,8 +147,8 @@
     {
       "id": "m1",
       "name": "Dodání strojů",
-      "okText": "Stroje dorazily včas. Od sprintu 3 je lze napojit na software.",
-      "lateText": "Dodávka se zpozdila. Stroje půjde napojit až od sprintu 4."
+      "okText": "Stroje dorazily včas. Od 5. týdne je lze napojit na software.",
+      "lateText": "Dodávka se zpozdila. Stroje půjde napojit až od 7. týdne."
     },
     {
       "id": "m2",
@@ -187,7 +187,7 @@
     {
       "id": "tablety",
       "title": "Operátoři nechtějí tablety",
-      "text": "Na sprint review operátoři prohlásí: „Papírové průvodky byly rychlejší.“ Nový systém nechtějí používat.",
+      "text": "Při předvedení operátoři prohlásí: „Papírové průvodky byly rychlejší.“ Nový systém nechtějí používat.",
       "lesson": "Řízení změny u lidí je součást projektu. Zapojení uživatelů do iterací zvyšuje přijetí výsledku.",
       "choices": [
         {

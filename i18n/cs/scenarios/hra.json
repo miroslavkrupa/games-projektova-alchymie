@@ -15,8 +15,8 @@
   "name": "Videohra v early accessu",
   "tagline": "Malé studio, hlasitá komunita, málo peněz",
   "scope": "Kooperativní hra o přežití v předběžném přístupu (early access): herní mechaniky, obsah, aktualizace, komunita a marketing. Hráči hru už mají a každý týden dávají najevo, co se jim líbí.",
-  "approachText": "Extrémní nejistota: co hráče baví, ukážou až čísla a recenze. Peníze ubývají každý sprint a jen trakce přinese další. Celý projekt se řídí agilně: krátké iterace, experimenty, data od hráčů a ochota změnit směr.",
-  "intro": "Vedeš malé herní studio. Hra je v předběžném přístupu, hráči ji už hrají a peníze vystačí sotva na pár měsíců. Každý sprint stojí peníze – vydělají jen funkce, které hráče opravdu baví.",
+  "approachText": "Extrémní nejistota: co hráče baví, ukážou až čísla a recenze. Peníze ubývají každý týden a jen trakce přinese další. Celý projekt se řídí agilně: krátké iterace, experimenty, data od hráčů a ochota změnit směr.",
+  "intro": "Vedeš malé herní studio. Hra je v předběžném přístupu, hráči ji už hrají a peníze vystačí sotva na pár měsíců. Každý týden vývoje stojí peníze – vydělají jen funkce, které hráče opravdu baví.",
   "terms": {
     "launch": "vydání verze 1.0",
     "agileShort": "celá hra",
@@ -194,7 +194,7 @@
       "lesson": "Stabilita je základ hodnoty. Hráči odpustí málo obsahu, ale ne hru, která padá.",
       "choices": [
         {
-          "text": "Celý sprint věnovat stabilitě a otevřeně to komunitě oznámit",
+          "text": "Dva týdny věnovat jen stabilitě a otevřeně to komunitě oznámit",
           "feedback": "Hráči oceňují upřímnost. Pády ubyly."
         },
         {
@@ -313,11 +313,11 @@
       "id": "lavina",
       "title": "Hodnocení „Spíše negativní“",
       "text": "Hodnocení hry spadlo na „Spíše negativní“. Prodeje se propadají.",
-      "lesson": "Ignorovaná kvalita se vrací ve chvíli, kdy ji uvidí všichni. Oprava je teď dražší než před dvěma sprinty.",
+      "lesson": "Ignorovaná kvalita se vrací ve chvíli, kdy ji uvidí všichni. Oprava je teď dražší než před měsícem.",
       "unresolvedText": "Špatné recenze kvůli pádům provázely i verzi 1.0.",
       "choices": [
         {
-          "text": "Opravný sprint, omluva a dárek hráčům",
+          "text": "Dva týdny oprav, omluva a dárek hráčům",
           "feedback": "Hráči omluvu přijali. Hodnocení se pomalu vrací."
         },
         {

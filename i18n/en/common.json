@@ -166,31 +166,31 @@
       "id": "kanban",
       "name": "Kanban with WIP limits",
       "desc": "A smooth flow of work with a cap on tasks in progress.",
-      "mech": "Overloading a sprint hurts less (💪 −3 instead of −8). Delivered value raises 😊 in full."
+      "mech": "Overloading the team hurts less (💪 −3 instead of −8). Delivered value raises 😊 in full."
     },
     {
       "id": "po",
       "name": "Product Owner with mandate and time",
       "desc": "Someone from the user side decides the backlog order and is available to the team.",
-      "mech": "+6 😊 +3 ⭐. Without a PO, satisfaction drops every sprint."
+      "mech": "+6 😊 +3 ⭐. Without a PO, satisfaction drops every period."
     },
     {
       "id": "retro",
       "name": "Retrospectives",
-      "desc": "After each sprint the team reviews what to improve in how it works.",
-      "mech": "Morale +2 each sprint."
+      "desc": "The team regularly reviews what to improve in how it works.",
+      "mech": "Morale +2 each period."
     },
     {
       "id": "dod",
       "name": "Strict Definition of Done",
       "desc": "Done = tested, documented and compliant with the rules (security, GDPR).",
-      "mech": "Quality +2 each sprint."
+      "mech": "Quality +2 each period."
     },
     {
       "id": "lean",
       "name": "Hypotheses and experiments",
       "desc": "Build–Measure–Learn: before building a feature, the team cheaply checks whether users actually want it.",
-      "mech": "During planning you can cheaply verify the real value of up to 2 uncertain items per sprint. +2 ⭐"
+      "mech": "During planning you can cheaply verify the real value of up to 2 uncertain items per period. +2 ⭐"
     }
   ],
   "WORLD_LABEL": {
@@ -402,8 +402,8 @@
       "name": "Sprints set in concrete",
       "story": "The team asks: “Why do we hold reviews when every feature's date is fixed in advance anyway?”",
       "k": "An organization used to detailed planning introduces an agile team.",
-      "f": "Sprints inside a detailed plan where every feature has a fixed date.",
-      "m": "Sprint feedback can't change the plan; the team delivers the schedule “in chunks” and keeps rewriting the Gantt.",
+      "f": "Agile work inside a detailed plan where every feature has a fixed date.",
+      "m": "User feedback can't change the plan; the team delivers the schedule “in chunks” and keeps rewriting the Gantt.",
       "d": "Agile rituals without agile benefits, a frustrated team, declining quality."
     },
     {
@@ -544,7 +544,7 @@
     {
       "id": "tovarna_na_funkce",
       "name": "Feature factory",
-      "story": "The team shipped five features in three sprints. Users use two.",
+      "story": "The team shipped five features in six weeks. Users use two.",
       "k": "A startup under pressure to show progress.",
       "f": "Success is measured by features shipped; hypotheses go untested.",
       "m": "Building follows guesses and wishes, not validated user interest.",
@@ -615,8 +615,8 @@
       "lesson": "A sustainable pace is the foundation of agility. And beware Brooks's law: adding people to a late project slows it down even more in the short term.",
       "choices": [
         {
-          "text": "Lower the commitment next sprint and let people catch their breath",
-          "feedback": "The next sprint will be smaller, but the team comes back at full strength and without fatigue-induced mistakes."
+          "text": "Lower the commitment for the next two weeks and let people catch their breath",
+          "feedback": "The team will deliver less for now, but it comes back at full strength and without fatigue-induced mistakes."
         },
         {
           "text": "Order overtime",
@@ -676,7 +676,7 @@
       "choices": [
         {
           "text": "Draw a Gantt with a date for every user story",
-          "feedback": "The plan is outdated after the first sprint and the team keeps rewriting it."
+          "feedback": "The plan is outdated after a few weeks and the team keeps rewriting it."
         },
         {
           "text": "A Gantt with release milestones (v1 at launch) + a list of delivered increments",
@@ -691,16 +691,16 @@
     {
       "id": "drobnost",
       "title": "“Just one tiny thing…”",
-      "text": "The project sponsor ({sponsor}) comes straight to team members every week with “tiny” requests. The team handles them on the side and sprint goals fall apart.",
+      "text": "The project sponsor ({sponsor}) comes straight to team members every week with “tiny” requests. The team handles them on the side and the agreed goals fall apart.",
       "lesson": "All requests for the agile part go through the Product Owner and the backlog. Work “on the side” destroys transparency and planning.",
       "choices": [
         {
           "text": "Politely redirect them to the Product Owner – requests go into the backlog",
-          "feedback": "The sponsor grumbled for a while, but at the review they see their ideas in the backlog, ordered by value. The team has a clear sprint goal again."
+          "feedback": "The sponsor grumbled for a while, but they can see their ideas in the backlog, ordered by value. The team has a clear goal again."
         },
         {
           "text": "The team keeps handling the tiny things – it's the sponsor, after all",
-          "feedback": "Hidden work outside the backlog: the sprint plan is void and nobody knows where capacity goes."
+          "feedback": "Hidden work outside the backlog: the plan is void and nobody knows where capacity goes."
         },
         {
           "text": "Forbid the sponsor from talking to the team",
@@ -715,16 +715,16 @@
       "lesson": "Technical debt needs to be paid down continuously. It's an investment in a sustainable pace, not “wasted time.”",
       "choices": [
         {
-          "text": "Reserve a slice of capacity in every sprint for paying down debt",
-          "feedback": "The next sprint is a bit smaller, but the pace stabilizes over time."
+          "text": "Keep reserving a slice of capacity for paying down debt",
+          "feedback": "A bit less is left for new features, but the pace stabilizes over time."
         },
         {
           "text": "Deal with the debt after launch",
           "feedback": "Debt accrues interest: bugs pile up and fixing them after launch will cost more."
         },
         {
-          "text": "Spend the whole next sprint on cleanup",
-          "feedback": "The solution is cleaner, but stakeholders see no new value for a whole sprint."
+          "text": "Spend the next two weeks on cleanup only",
+          "feedback": "The solution is cleaner, but stakeholders see no new value for two weeks."
         }
       ]
     },
@@ -791,7 +791,7 @@
     {
       "id": "nefunguje",
       "title": "Done, but broken",
-      "text": "At the sprint review it turns out a feature marked “done” doesn't work in the real environment. It ran fine on the developer's machine.",
+      "text": "During a demo to users it turns out a feature marked “done” doesn't work in the real environment. It ran fine on the developer's machine.",
       "lesson": "A clear Definition of Done and a “blameless” approach to mistakes: look for the cause in the process, not a culprit.",
       "choices": [
         {
@@ -812,10 +812,10 @@
       "id": "daily",
       "title": "Sponsor at the daily scrum",
       "text": "The sponsor ({sponsor}) has started attending every daily scrum, grilling individuals and handing out tasks.",
-      "lesson": "The daily scrum is the team's planning meeting, not a report to the boss. Stakeholders have their place at the sprint review.",
+      "lesson": "The daily scrum is the team's planning meeting, not a report to the boss. Stakeholders have their place when results are demonstrated.",
       "choices": [
         {
-          "text": "Explain the point of the daily and invite them to the sprint review to see results",
+          "text": "Explain the point of the daily and invite them to a demo of the finished work to see results",
           "feedback": "At the review the sponsor eagerly tries out finished features, and the daily belongs to the team again."
         },
         {

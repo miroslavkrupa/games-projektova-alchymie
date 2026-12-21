@@ -31,7 +31,7 @@ const INSANE_SCENARIOS = [
     baseCapacity: 10,
     startMetrics: { rozpocet: 40, harmonogram: 32, kvalita: 36, spokojenost: 30, moralka: 32 },
     scope: 'Nový systém pro likvidaci pojistných událostí: migrace dat ze starého systému k pevnému datu, nová aplikace pro likvidátory a výměna techniky na pobočkách.',
-    intro: 'Pojišťovna před třemi měsíci spustila projekt nového systému pro likvidaci škod. Předchozí projektová manažerka odešla a projekt přebíráš ty. Do ostré migrace zbývají čtyři sprinty – pak se starý systém vypne a smlouva s jeho dodavatelem končí.',
+    intro: 'Pojišťovna před třemi měsíci spustila projekt nového systému pro likvidaci škod. Předchozí projektová manažerka odešla a projekt přebíráš ty. Do ostré migrace zbývá osm týdnů – pak se starý systém vypne a smlouva s jeho dodavatelem končí.',
     predWorld: 'Migrace dat k pevnému datu, výměna techniky na pobočkách, smlouva s dodavatelem starého systému.',
     agileWorld: 'Aplikace pro likvidátory, která se ladí podle toho, jak se s ní skutečně pracuje.',
     terms: {
@@ -152,14 +152,14 @@ const INSANE_SCENARIOS = [
       [
         {
           id: 'ztracena_data', icon: '🕳️', track: 'pred', title: 'Zkušební migrace ztratila data',
-          text: 'Při zkušební migraci zmizela 3 % pojistných událostí. Do ostré migrace zbývají dva sprinty.',
+          text: 'Při zkušební migraci zmizela 3 % pojistných událostí. Do ostré migrace zbývají čtyři týdny.',
           lesson: 'Chyba v migraci dat se hledá v příčině (mapování), ne v ručním dopočítání. Jinak se vrátí v ostrém provozu.',
           choices: [
             { text: 'Zastavit, najít příčinu v mapování dat a zkoušku zopakovat', rating: 'best', effects: { harmonogram: -4, kvalita: 6 }, stake: { it: 5 },
               feedback: 'Chyba byla v převodu dat z roku 2009. Druhá zkouška prošla.' },
             { text: 'Chybějící 3 % dopočítat ručně a jet dál', rating: 'bad', effects: { kvalita: -6 }, stake: { likvidatori: -5 }, later: { after: 1, event: 'chybejici_data' },
               feedback: 'Čísla sedí. Proč chyběla, nikdo neví.' },
-            { text: 'Odložit ostrou migraci o sprint', rating: 'ok', effects: { harmonogram: -8 }, stake: { reditel: -6, it: 3 },
+            { text: 'Odložit ostrou migraci o dva týdny', rating: 'ok', effects: { harmonogram: -8 }, stake: { reditel: -6, it: 3 },
               feedback: 'Čas na opravu je. Ředitel ale zuří.' },
           ],
         },
@@ -882,9 +882,9 @@ const INSANE_SCENARIOS = [
         {
           id: 'vykon', icon: '🐢', track: 'agile', title: 'Ráno v 7:30 server nestíhá',
           text: 'Ráno, když všichni odhlašují obědy, aplikace padá. Zákazníků přibývá každý týden.',
-          lesson: 'Technický dluh a výkon jsou součást hodnoty. Zastavit na sprint nové funkce a opravit základ je investice.',
+          lesson: 'Technický dluh a výkon jsou součást hodnoty. Zastavit na dva týdny nové funkce a opravit základ je investice.',
           choices: [
-            { text: 'Zastavit na sprint nové funkce a opravit výkon', rating: 'best', capacityMod: -2, effects: { kvalita: 6 }, stake: { rodice: 4 },
+            { text: 'Zastavit na dva týdny nové funkce a opravit výkon', rating: 'best', capacityMod: -2, effects: { kvalita: 6 }, stake: { rodice: 4 },
               feedback: 'Aplikace běží i v 7:30.' },
             { text: 'Přidávat funkce, výkon počká', rating: 'bad', effects: { kvalita: -8 }, stake: { rodice: -8 },
               feedback: 'Rodiče píšou do recenzí, že aplikace ráno nejde.' },

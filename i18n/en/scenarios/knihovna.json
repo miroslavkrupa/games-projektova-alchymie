@@ -17,7 +17,7 @@
   "scope": "Building renovation, new self-service kiosks, cabling, a mobile app and an online catalog for readers.",
   "intro": "You've just taken over the project to modernize the city library. The grand opening is in 12 weeks.",
   "predWorld": "Building renovation, kiosk procurement, cabling. Fixed contracts, deadlines and permits. The Gantt chart rules.",
-  "agileWorld": "Mobile app and online catalog. Requirements evolve, the team works in sprints and gathers feedback.",
+  "agileWorld": "Mobile app and online catalog. Requirements evolve, the team delivers in increments and gathers feedback.",
   "terms": {
     "launch": "the library opening",
     "predShort": "construction, kiosks, cabling",
@@ -144,8 +144,8 @@
     {
       "id": "m1",
       "name": "Kiosk contract",
-      "okText": "The tender finished on time and the contract is signed. The kiosks arrive in sprint 3 and the team can start integrating.",
-      "lateText": "The tender dragged on. The kiosks won't arrive until sprint 4 – the agile team has to replan."
+      "okText": "The tender finished on time and the contract is signed. The kiosks arrive in week 5 and the team can start integrating.",
+      "lateText": "The tender dragged on. The kiosks won't arrive until week 7 – the agile team has to replan."
     },
     {
       "id": "m2",
@@ -184,7 +184,7 @@
     {
       "id": "demo",
       "title": "Librarians want a change after the demo",
-      "text": "At the sprint review, librarians realize reservations should also support “reserve for a whole class” – for teachers. Nobody saw that coming.",
+      "text": "At a demo of the app, librarians realize reservations should also support “reserve for a whole class” – for teachers. Nobody saw that coming.",
       "lesson": "In the agile part, change is welcome. The new requirement goes into the backlog and the Product Owner prioritizes it against everything else.",
       "choices": [
         {
@@ -196,7 +196,7 @@
           "feedback": "We chose agile precisely so we could react to findings like this. And we just threw that away."
         },
         {
-          "text": "Stop the sprint and rework it right away",
+          "text": "Drop the work in progress and rework it right away",
           "feedback": "Work in progress went to waste and the team is frustrated. A sensible change can wait for the next planning."
         }
       ]
@@ -276,8 +276,8 @@
           "feedback": "Retroactive documentation and last-minute fixes are expensive and risky."
         },
         {
-          "text": "Halt development for a whole sprint and document everything",
-          "feedback": "The audit is passed, but at the cost of a lost sprint."
+          "text": "Halt development for two weeks and document everything",
+          "feedback": "The audit is passed, but at the cost of two lost weeks."
         }
       ]
     },
@@ -289,7 +289,7 @@
       "choices": [
         {
           "text": "Pair programming and knowledge transfer + start hiring",
-          "feedback": "Next sprint is slower, but the knowledge no longer walks out the door with one person."
+          "feedback": "Things go slower for a while, but the knowledge no longer walks out the door with one person."
         },
         {
           "text": "Change nothing, it'll work out somehow",

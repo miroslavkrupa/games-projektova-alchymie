@@ -15,8 +15,8 @@
   "name": "Early Access Video Game",
   "tagline": "Small studio, loud community, little money",
   "scope": "A co-op survival game in early access: game mechanics, content, updates, community and marketing. Players already own the game and let you know every week what they like.",
-  "approachText": "Extreme uncertainty: only numbers and reviews show what players enjoy. Money drains every sprint, and only traction brings more. The whole project runs agile: short iterations, experiments, player data and a willingness to pivot.",
-  "intro": "You run a small game studio. The game is in early access, players are already playing it, and the money barely lasts a few months. Every sprint costs money – only features players truly enjoy pay off.",
+  "approachText": "Extreme uncertainty: only numbers and reviews show what players enjoy. Money drains every week, and only traction brings more. The whole project runs agile: short iterations, experiments, player data and a willingness to pivot.",
+  "intro": "You run a small game studio. The game is in early access, players are already playing it, and the money barely lasts a few months. Every week of development costs money – only features players truly enjoy pay off.",
   "terms": {
     "launch": "the 1.0 release",
     "agileShort": "the whole game",
@@ -194,7 +194,7 @@
       "lesson": "Stability is the foundation of value. Players forgive thin content, not a game that crashes.",
       "choices": [
         {
-          "text": "Spend a whole sprint on stability and tell the community openly",
+          "text": "Spend two weeks on stability alone and tell the community openly",
           "feedback": "Players appreciate the honesty. Fewer crashes."
         },
         {
@@ -313,11 +313,11 @@
       "id": "lavina",
       "title": "“Mostly Negative” rating",
       "text": "The game's rating dropped to “Mostly Negative”. Sales are tanking.",
-      "lesson": "Ignored quality comes back the moment everyone can see it. Fixing it now costs more than two sprints ago.",
+      "lesson": "Ignored quality comes back the moment everyone can see it. Fixing it now costs more than a month ago.",
       "unresolvedText": "Bad reviews over crashes followed the game into version 1.0.",
       "choices": [
         {
-          "text": "A fix sprint, an apology and a gift for players",
+          "text": "Two weeks of fixes, an apology and a gift for players",
           "feedback": "Players accepted the apology. The rating is slowly recovering."
         },
         {

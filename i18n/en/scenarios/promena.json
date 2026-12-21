@@ -475,10 +475,10 @@
         "id": "vykon",
         "title": "At 7:30 a.m. the server can't keep up",
         "text": "In the morning, when everyone cancels lunches, the app crashes. Customers grow every week.",
-        "lesson": "Technical debt and performance are part of value. Pausing new features for a sprint to fix the foundation is an investment.",
+        "lesson": "Technical debt and performance are part of value. Pausing new features for two weeks to fix the foundation is an investment.",
         "choices": [
           {
-            "text": "Pause new features for a sprint and fix performance",
+            "text": "Pause new features for two weeks and fix performance",
             "feedback": "The app runs even at 7:30."
           },
           {

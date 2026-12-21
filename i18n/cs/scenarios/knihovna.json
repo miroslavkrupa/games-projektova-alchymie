@@ -17,7 +17,7 @@
   "scope": "Rekonstrukce budovy, nové samoobslužné kiosky, kabeláž, mobilní aplikace a online katalog pro čtenáře.",
   "intro": "Právě jsi převzal(a) řízení projektu modernizace městské knihovny. Za 12 týdnů se má slavnostně otevírat.",
   "predWorld": "Rekonstrukce budovy, nákup kiosků, kabeláž. Pevné smlouvy, termíny a povolení. Vládne Ganttův diagram.",
-  "agileWorld": "Mobilní aplikace a online katalog. Požadavky se vyvíjejí, tým pracuje ve sprintech a sbírá zpětnou vazbu.",
+  "agileWorld": "Mobilní aplikace a online katalog. Požadavky se vyvíjejí, tým dodává po částech a sbírá zpětnou vazbu.",
   "terms": {
     "launch": "otevření knihovny",
     "predShort": "stavba, kiosky, kabeláž",
@@ -144,8 +144,8 @@
     {
       "id": "m1",
       "name": "Smlouva na kiosky",
-      "okText": "Výběrové řízení proběhlo včas, smlouva je podepsaná. Kiosky dorazí ve sprintu 3 a tým může začít integraci.",
-      "lateText": "Výběrové řízení se protáhlo. Kiosky dorazí až ve sprintu 4 – agilní tým musí přeplánovat."
+      "okText": "Výběrové řízení proběhlo včas, smlouva je podepsaná. Kiosky dorazí v 5. týdnu a tým může začít integraci.",
+      "lateText": "Výběrové řízení se protáhlo. Kiosky dorazí až v 7. týdnu – agilní tým musí přeplánovat."
     },
     {
       "id": "m2",
@@ -184,7 +184,7 @@
     {
       "id": "demo",
       "title": "Knihovníci po demu chtějí změnu",
-      "text": "Na sprint review knihovníci zjistí, že rezervace by měla umět i „rezervaci pro celou třídu“ – pro učitele. Tohle nikdo nečekal.",
+      "text": "Při předvedení aplikace knihovníci zjistí, že rezervace by měla umět i „rezervaci pro celou třídu“ – pro učitele. Tohle nikdo nečekal.",
       "lesson": "V agilní části je změna vítaná. Nový požadavek jde do backlogu a Product Owner ho prioritizuje vůči ostatním.",
       "choices": [
         {
@@ -196,7 +196,7 @@
           "feedback": "Agilní přístup jsme zvolili právě proto, abychom na zjištění mohli reagovat. Teď jsme to zahodili."
         },
         {
-          "text": "Přerušit sprint a předělat to hned",
+          "text": "Přerušit rozdělanou práci a předělat to hned",
           "feedback": "Rozpracovaná práce přišla vniveč a tým je frustrovaný. Rozumná změna může počkat do příštího plánování."
         }
       ]
@@ -276,8 +276,8 @@
           "feedback": "Zpětné dokumentování a úpravy na poslední chvíli jsou drahé a riskantní."
         },
         {
-          "text": "Zastavit vývoj na celý sprint a vše zdokumentovat",
-          "feedback": "Audit je splněný, ale za cenu ztraceného sprintu."
+          "text": "Zastavit vývoj na dva týdny a vše zdokumentovat",
+          "feedback": "Audit je splněný, ale za cenu dvou ztracených týdnů."
         }
       ]
     },
@@ -289,7 +289,7 @@
       "choices": [
         {
           "text": "Párové programování a předání znalostí + zahájit nábor",
-          "feedback": "Příští sprint jde pomaleji, ale znalost už nezmizí s jedním člověkem."
+          "feedback": "Chvíli to jde pomaleji, ale znalost už nezmizí s jedním člověkem."
         },
         {
           "text": "Nic neměnit, nějak to dopadne",

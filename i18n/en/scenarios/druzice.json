@@ -135,8 +135,8 @@
     {
       "id": "m1",
       "name": "Flight hardware",
-      "okText": "Flight hardware is delivered. From sprint 3 the software can be tested on the real board.",
-      "lateText": "Hardware delivery slipped. Tests on the flight board can't start until sprint 4."
+      "okText": "Flight hardware is delivered. From week 5 the software can be tested on the real board.",
+      "lateText": "Hardware delivery slipped. Tests on the flight board can't start until week 7."
     },
     {
       "id": "m2",
@@ -252,7 +252,7 @@
       "choices": [
         {
           "text": "Pair programming and documentation now, remote collaboration later",
-          "feedback": "The sprint is slower, but three people now understand the protocol."
+          "feedback": "Work goes slower, but three people now understand the protocol."
         },
         {
           "text": "Let it be, it'll work out somehow",
@@ -296,7 +296,7 @@
         },
         {
           "text": "A detailed Gantt for every software feature",
-          "feedback": "The plan is outdated after the first sprint."
+          "feedback": "The plan is outdated after a few weeks."
         },
         {
           "text": "Send just a written narrative",
@@ -398,7 +398,7 @@
       "unresolvedText": "A bug in the protocol nobody understood limited data reception.",
       "choices": [
         {
-          "text": "Two people study and document the protocol, even if it slows the sprint",
+          "text": "Two people study and document the protocol, even if it slows the work",
           "feedback": "Bug found, and more people now understand the protocol."
         },
         {

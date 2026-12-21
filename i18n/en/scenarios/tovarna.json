@@ -147,8 +147,8 @@
     {
       "id": "m1",
       "name": "Machine delivery",
-      "okText": "The machines arrived on time. They can be connected to the software from sprint 3.",
-      "lateText": "Delivery was late. The machines can't be connected until sprint 4."
+      "okText": "The machines arrived on time. They can be connected to the software from week 5.",
+      "lateText": "Delivery was late. The machines can't be connected until week 7."
     },
     {
       "id": "m2",
@@ -187,7 +187,7 @@
     {
       "id": "tablety",
       "title": "Operators don't want tablets",
-      "text": "At the sprint review, operators declare: “The paper job sheets were faster.” They don't want to use the new system.",
+      "text": "At a demo, operators declare: “The paper job sheets were faster.” They don't want to use the new system.",
       "lesson": "Managing change for people is part of the project. Involving users in iterations increases adoption.",
       "choices": [
         {

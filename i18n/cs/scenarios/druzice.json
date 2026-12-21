@@ -135,8 +135,8 @@
     {
       "id": "m1",
       "name": "Letový hardware",
-      "okText": "Letový hardware je dodaný. Od sprintu 3 lze testovat software na skutečné desce.",
-      "lateText": "Dodávka hardwaru se zpozdila. Testy na letové desce půjdou až od sprintu 4."
+      "okText": "Letový hardware je dodaný. Od 5. týdne lze testovat software na skutečné desce.",
+      "lateText": "Dodávka hardwaru se zpozdila. Testy na letové desce půjdou až od 7. týdne."
     },
     {
       "id": "m2",
@@ -252,7 +252,7 @@
       "choices": [
         {
           "text": "Teď párové programování a dokumentace, pak vzdálená spolupráce",
-          "feedback": "Sprint je pomalejší, ale protokolu teď rozumí tři lidé."
+          "feedback": "Práce jde pomaleji, ale protokolu teď rozumí tři lidé."
         },
         {
           "text": "Nechat to být, nějak to půjde",
@@ -296,7 +296,7 @@
         },
         {
           "text": "Detailní Gantt pro každou softwarovou funkci",
-          "feedback": "Plán je zastaralý po prvním sprintu."
+          "feedback": "Plán je zastaralý po pár týdnech."
         },
         {
           "text": "Poslat jen slovní zprávu",
@@ -398,7 +398,7 @@
       "unresolvedText": "Chyba v protokolu, které nikdo nerozuměl, omezila příjem dat.",
       "choices": [
         {
-          "text": "Dva lidé protokol nastudují a zdokumentují, i když to zdrží sprint",
+          "text": "Dva lidé protokol nastudují a zdokumentují, i když to zdrží práci",
           "feedback": "Chyba nalezena a protokolu teď rozumí víc lidí."
         },
         {

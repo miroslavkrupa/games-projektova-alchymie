@@ -15,7 +15,7 @@
   "name": "Rescuing a Project in Crisis",
   "tagline": "You take over a running project that is falling apart",
   "scope": "A new insurance claims system: migrating data from the old system by a fixed date, a new app for claims adjusters and new hardware at the branches.",
-  "intro": "Three months ago an insurance company launched a project for a new claims system. The previous project manager has left and the project is now yours. Four sprints remain until the go-live migration – then the old system is switched off and the contract with its vendor ends.",
+  "intro": "Three months ago an insurance company launched a project for a new claims system. The previous project manager has left and the project is now yours. Eight weeks remain until the go-live migration – then the old system is switched off and the contract with its vendor ends.",
   "predWorld": "Data migration by a fixed date, new branch hardware, the contract with the old system's vendor.",
   "agileWorld": "The claims adjusters' app, tuned to how people actually work with it.",
   "terms": {
@@ -251,7 +251,7 @@
       {
         "id": "ztracena_data",
         "title": "The trial migration lost data",
-        "text": "During the trial migration 3 % of insurance claims vanished. Two sprints remain until the go-live migration.",
+        "text": "During the trial migration 3 % of insurance claims vanished. Four weeks remain until the go-live migration.",
         "lesson": "A data migration error is fixed at its cause (the mapping), not by filling in numbers by hand. Otherwise it comes back in live operations.",
         "choices": [
           {
@@ -263,7 +263,7 @@
             "feedback": "The numbers add up. Why they were missing, nobody knows."
           },
           {
-            "text": "Postpone the go-live migration by a sprint",
+            "text": "Postpone the go-live migration by two weeks",
             "feedback": "There's time for the fix. But the CEO is furious."
           }
         ]

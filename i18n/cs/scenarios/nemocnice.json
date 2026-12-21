@@ -131,8 +131,8 @@
     {
       "id": "m1",
       "name": "Síť a technika",
-      "okText": "Síť a technika v přístavbě běží. Od sprintu 3 lze chystat pilotní provoz.",
-      "lateText": "Stavba nabrala skluz. Pilotní provoz půjde připravit až od sprintu 4."
+      "okText": "Síť a technika v přístavbě běží. Od 5. týdne lze chystat pilotní provoz.",
+      "lateText": "Stavba nabrala skluz. Pilotní provoz půjde připravit až od 7. týdne."
     },
     {
       "id": "m2",
@@ -287,7 +287,7 @@
       "id": "tablety",
       "title": "Sestry chtějí tablety u lůžka",
       "text": "Sestry chtějí, aby software fungoval i na tabletech u lůžka. V zadání to nebylo.",
-      "lesson": "Nový požadavek uživatelů jde do backlogu a Product Owner ho seřadí. Stavět bokem mimo plán rozbíjí sprint.",
+      "lesson": "Nový požadavek uživatelů jde do backlogu a Product Owner ho seřadí. Stavět bokem mimo plán rozbíjí domluvenou práci.",
       "choices": [
         {
           "text": "Do backlogu, vrchní sestra ho seřadí a ověří na jedné směně",
@@ -295,7 +295,7 @@
         },
         {
           "text": "Postavit to hned mimo plán",
-          "feedback": "Sprint se rozpadl a tabletová verze je odbytá."
+          "feedback": "Plán se rozpadl a tabletová verze je odbytá."
         },
         {
           "text": "Odmítnout – není to v zadání",

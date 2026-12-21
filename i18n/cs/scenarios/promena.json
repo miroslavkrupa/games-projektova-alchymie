@@ -475,10 +475,10 @@
         "id": "vykon",
         "title": "Ráno v 7:30 server nestíhá",
         "text": "Ráno, když všichni odhlašují obědy, aplikace padá. Zákazníků přibývá každý týden.",
-        "lesson": "Technický dluh a výkon jsou součást hodnoty. Zastavit na sprint nové funkce a opravit základ je investice.",
+        "lesson": "Technický dluh a výkon jsou součást hodnoty. Zastavit na dva týdny nové funkce a opravit základ je investice.",
         "choices": [
           {
-            "text": "Zastavit na sprint nové funkce a opravit výkon",
+            "text": "Zastavit na dva týdny nové funkce a opravit výkon",
             "feedback": "Aplikace běží i v 7:30."
           },
           {

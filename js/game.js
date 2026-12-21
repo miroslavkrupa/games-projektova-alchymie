@@ -43,23 +43,33 @@ const RECORD_KEY = 'hybridni-projekt-rekord-';
 const STARS_KEY = 'projektova-alchymie-hvezdy-';
 const ATLAS_KEY = 'hybridni-projekt-atlas';
 
-// Tvary slov pro období projektu (sprint v agilním a hybridním, etapa v prediktivním).
+// Tvary slov pro období projektu. Etapa v prediktivním projektu; v agilním a hybridním sprint jen se Scrumem,
+// jinak neutrálně „období“ (Kanban ani projekt bez iterativního rámce sprinty nemá).
 const PERIOD_FORMS = {
   cs: {
-    Sprint: { nom: 'Sprint', gen: 'sprintu', acc: 'sprint', few: 'sprinty', many: 'sprintů', next: 'příštího sprintu', review: 'Sprint review', toReview: 'sprint review' },
-    Etapa: { nom: 'Etapa', gen: 'etapy', acc: 'etapu', few: 'etapy', many: 'etap', next: 'příští etapy', review: 'Kontrola etapy', toReview: 'kontrolu etapy' },
+    Sprint: { nom: 'Sprint', gen: 'sprintu', acc: 'sprint', loc: 'sprintu', few: 'sprinty', many: 'sprintů', next: 'příštího sprintu', review: 'Sprint review', toReview: 'sprint review',
+      every: 'každého sprintu', one: 'jednoho sprintu', inP: 've sprintu', inThis: 'v tomto sprintu' },
+    Etapa: { nom: 'Etapa', gen: 'etapy', acc: 'etapu', loc: 'etapě', few: 'etapy', many: 'etap', next: 'příští etapy', review: 'Kontrola etapy', toReview: 'kontrolu etapy',
+      every: 'každé etapy', one: 'jedné etapy', inP: 'v etapě', inThis: 'v této etapě' },
+    Obdobi: { nom: 'Období', gen: 'období', acc: 'období', loc: 'období', few: 'období', many: 'období', next: 'příštího období', review: 'Kontrola období', toReview: 'kontrolu období',
+      every: 'každého období', one: 'jednoho období', inP: 'v období', inThis: 'v tomto období' },
   },
   en: {
-    Sprint: { nom: 'Sprint', gen: 'sprint', acc: 'sprint', few: 'sprints', many: 'sprints', next: 'next sprint', review: 'Sprint review', toReview: 'sprint review' },
-    Etapa: { nom: 'Stage', gen: 'stage', acc: 'stage', few: 'stages', many: 'stages', next: 'next stage', review: 'Stage review', toReview: 'stage review' },
+    Sprint: { nom: 'Sprint', gen: 'sprint', acc: 'sprint', loc: 'sprint', few: 'sprints', many: 'sprints', next: 'next sprint', review: 'Sprint review', toReview: 'sprint review',
+      every: 'every sprint', one: 'one sprint', inP: 'in this sprint', inThis: 'in this sprint' },
+    Etapa: { nom: 'Stage', gen: 'stage', acc: 'stage', loc: 'stage', few: 'stages', many: 'stages', next: 'next stage', review: 'Stage review', toReview: 'stage review',
+      every: 'every stage', one: 'one stage', inP: 'in this stage', inThis: 'in this stage' },
+    Obdobi: { nom: 'Period', gen: 'period', acc: 'period', loc: 'period', few: 'periods', many: 'periods', next: 'next period', review: 'Period review', toReview: 'period review',
+      every: 'every period', one: 'one period', inP: 'in this period', inThis: 'in this period' },
   },
 };
 const PERIODS = PERIOD_FORMS[LANG] || PERIOD_FORMS.cs;
 
+const capFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
 const TIMELINE_LABELS = {
-  hybrid: [[`${ic('pred')} ${tr('Prediktivní prvky')}`, tr('fáze a milníky')], [`${ic('agile')} ${tr('Agilní prvky')}`, tr('sprinty')]],
-  pred: [[`${ic('cil')} ${tr('Milníky')}`, tr('konec každé etapy')], [`${ic('harmonogram')} ${tr('Etapy')}`, tr('plán po vlnách')]],
-  agile: [[`${ic('terc')} ${tr('Cíle trakce')}`, tr('hodnota pro uživatele')], [`${ic('agile')} ${tr('Sprinty')}`, tr('po 2 týdnech')]],
+  hybrid: () => [[`${ic('pred')} ${tr('Prediktivní prvky')}`, tr('fáze a milníky')], [`${ic('agile')} ${tr('Agilní prvky')}`, per().few]],
+  pred: () => [[`${ic('cil')} ${tr('Milníky')}`, tr('konec každé etapy')], [`${ic('harmonogram')} ${tr('Etapy')}`, tr('plán po vlnách')]],
+  agile: () => [[`${ic('terc')} ${tr('Cíle trakce')}`, tr('hodnota pro uživatele')], [`${ic('agile')} ${capFirst(per().few)}`, tr('po 2 týdnech')]],
 };
 
 const app = document.getElementById('app');
@@ -277,7 +287,8 @@ const FOG_SIGNALS = {
   moralka: `${ic('bublina')} ${tr('Lidé v týmu si potichu aktualizují životopisy.')}`,
 };
 const fogSignals = () => (fogged() ? METRICS.filter(m => S.metrics[m.id] < 25).map(m => FOG_SIGNALS[m.id]) : []);
-const per = () => PERIODS[APPROACHES[AP()].period];
+const periodKind = (approach, mix) => (APPROACHES[approach].period === 'Etapa' ? 'Etapa' : (mix || []).includes('scrum') ? 'Sprint' : 'Obdobi');
+const per = () => PERIODS[periodKind(AP(), S.mix)];
 
 // ---------- Velmi obtížná úroveň: stakeholdeři (3) ----------
 
@@ -491,10 +502,8 @@ function splitInt(total, n) {
   return Array.from({ length: n }, (_, i) => base + (i < total % n ? 1 : 0));
 }
 
-// Poučení o dělení velké položky mluví o etapě, nebo o sprintu podle toho, jak se projekt právě řídí.
-const splitLesson = () => (APPROACHES[AP()].period === 'Etapa'
-  ? tr('Co se nevejde do jedné etapy, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.')
-  : tr('Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.'));
+// Poučení o dělení velké položky mluví o etapě, sprintu, nebo období podle toho, jak se projekt právě řídí.
+const splitLesson = () => tr('Co se nevejde do {one}, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.', { one: per().one });
 
 function splitItem(it) {
   const cap = capacity();
@@ -1112,7 +1121,7 @@ function resumeCard() {
   const d = loadSave();
   if (!d) return '';
   const st = d.S;
-  const pd = PERIODS[APPROACHES[st.approach].period];
+  const pd = PERIODS[periodKind(st.approach, st.mix)];
   const where = ['sort', 'toolbox', 'diagnose', 'kickoff'].includes(st.screen) ? tr('příprava projektu')
     : st.screen === 'epilog' ? tr('rok poté') : tr('{nom} {n} z {all}', { nom: pd.nom, n: st.sprint, all: scPeriods(d.sc) });
   const lv = { hard: `${ic('narocna')} ${tr('náročná úroveň')}`, insane: `${ic('velmiobtizna')} ${tr('velmi obtížná úroveň')}` }[d.sc.level] || `${ic('zakladni')} ${tr('základní úroveň')}`;
@@ -1557,7 +1566,7 @@ function revealBlock(reveals) {
 
 function timeline() {
   if (isPhased()) return phaseTimeline();
-  const [top, bottom] = TIMELINE_LABELS[AP()];
+  const [top, bottom] = TIMELINE_LABELS[AP()]();
   const cells = [];
   for (let s = 1; s <= periods(); s++) {
     const cls = s < S.sprint ? 'past' : s === S.sprint ? 'now' : '';
@@ -1929,19 +1938,19 @@ function kickoffRules() {
   }
   if (AP() === 'agile') {
     return [
-      tr('Rozsah <b>není pevný</b>. Cílem je co nejvíc <b>skutečné hodnoty pro uživatele</b> – měří se trakce po 2., 4. a 6. sprintu.'),
-      tr('Na začátku sprintu vyber z backlogu položky do <b>kapacity týmu</b> (story pointy).'),
-      has('lean') ? tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání, nebo ji <b>ověříš experimentem {icon}</b> (až {n} za sprint).', { icon: ic('zkumavka', 'sm'), n: expPerSprint() }) : tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání.'),
+      tr('Rozsah <b>není pevný</b>. Cílem je co nejvíc <b>skutečné hodnoty pro uživatele</b> – měří se trakce po 2., 4. a 6. {loc}.', { loc: per().loc }),
+      tr('Na začátku {every} vyber z backlogu položky do <b>kapacity týmu</b> (story pointy).', { every: per().every }),
+      has('lean') ? tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání, nebo ji <b>ověříš experimentem {icon}</b> (až {n} za {acc}).', { icon: ic('zkumavka', 'sm'), n: expPerSprint(), acc: per().acc }) : tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání.'),
       tr('Dodané funkce mohou odhalit <b>nové podněty od uživatelů</b> – backlog se vyvíjí.'),
-      tr('Během každého sprintu přijde <b>událost</b>. V polovině projektu tě čeká <b>demo day</b> pro investory.'),
+      tr('Během {every} přijde <b>událost</b>. V polovině projektu tě čeká <b>demo day</b> pro investory.', { every: per().every }),
     ];
   }
   return [
     tr('<b>Prediktivně řízené prvky</b> ({pred}) běží podle plánu. S tvým mixem se milníky splní, pokud udržíš <b>{icon} Harmonogram ≥ {n}</b>.', { pred: t.predShort, icon: ic('harmonogram', 'sm'), n: milestoneThreshold() }),
-    tr('<b>Agilně řízené prvky</b>: na začátku každého sprintu vyber z backlogu položky do <b>kapacity týmu</b> (story pointy). Kapacitu ovlivňuje morálka i tvůj mix praktik.'),
+    tr('<b>Agilně řízené prvky</b>: na začátku {every} vyber z backlogu položky do <b>kapacity týmu</b> (story pointy). Kapacitu ovlivňuje morálka i tvůj mix praktik.', { every: per().every }),
     tr('Prioritizuj podle <b>MoSCoW</b>. Všechny <b>Must</b> položky musí být hotové do {launch}.', { launch: t.launch }),
     ...(S.sc.dependency ? [tr('Některé položky na sobě závisí – a {hint} Tady se oba přístupy v jednom projektu potkávají!', { hint: S.sc.dependency.hint })] : [tr('Některé položky na sobě závisí. Integrační milník ověří, že prediktivně i agilně řízené části do sebe zapadají.')]),
-    tr('Během každého sprintu přijde <b>událost</b>. Některé volby odemyká jen správná praktika. V polovině projektu tě čeká <b>stage gate</b>.'),
+    tr('Během {every} přijde <b>událost</b>. Některé volby odemyká jen správná praktika. V polovině projektu tě čeká <b>stage gate</b>.', { every: per().every }),
   ];
 }
 
@@ -1955,7 +1964,7 @@ function kickoff() {
         ${kickoffRules().map(r => `<li>${r}</li>`).join('')}
         <li>${hints() ? tr('Tvůj mix praktik působí celou dobu – a postupně odhalíš, jaké <b>vzorce a antivzorce</b> v projektu vytvořil.') : tr('Tvůj mix praktik působí celou dobu – a až na konci uvidíš, jaké <b>vzorce a antivzorce</b> v projektu vytvořil.')}</li>
         ${isInsane() ? insaneRules() : ''}
-        ${isHard() ? `<li class="hard-rule">${ic('narocna')} ${tr('<b>Náročná úroveň:</b> rozpočet režie jen {budget} bodů, ukazatele začínají na {start} a projekt končí už při poklesu na {fail}. Po {n}. {loc} se <b>změní kontext</b> a odhalí se skrytý faktor – pak můžeš přeskládat mix. Některá rozhodnutí se <b>vrátí později</b>.', { budget: budget(), start: HARD.startMetric, fail: HARD.failAt, n: gateAfter(), loc: APPROACHES[AP()].period === 'Etapa' ? tr('etapě') : tr('sprintu') })}</li>` : ''}
+        ${isHard() ? `<li class="hard-rule">${ic('narocna')} ${tr('<b>Náročná úroveň:</b> rozpočet režie jen {budget} bodů, ukazatele začínají na {start} a projekt končí už při poklesu na {fail}. Po {n}. {loc} se <b>změní kontext</b> a odhalí se skrytý faktor – pak můžeš přeskládat mix. Některá rozhodnutí se <b>vrátí později</b>.', { budget: budget(), start: HARD.startMetric, fail: HARD.failAt, n: gateAfter(), loc: per().loc })}</li>` : ''}
       </ul>
       <button class="btn primary" data-action="toPlan">${tr('Na plánování {n}. {gen}', { n: 1, gen: per().gen })} ${GO}</button>
     </div>`;
@@ -2048,13 +2057,13 @@ function plan() {
   ].filter(([, v], i) => i === 0 || v).map(([l, v]) => [tr(l), v]);
   const listTitle = AP() === 'pred' ? tr('Plán prací') : 'Product backlog';
   const hint = AP() === 'agile'
-      ? (has('lean') ? tr('Klikni na položky, které tým ve sprintu udělá. {v} ~ je jen odhad hodnoty – skutečnost ukáže dodání nebo experiment {e}.', { v: ic('hodnota', 'sm'), e: ic('zkumavka', 'sm') }) : tr('Klikni na položky, které tým ve sprintu udělá. {v} ~ je jen odhad hodnoty – skutečnost ukáže dodání.', { v: ic('hodnota', 'sm') }))
-      : AP() === 'pred' ? tr('Klikni na položky, které tým v této etapě udělá. Pořadí kliknutí = priorita.') : tr('Klikni na položky, které tým v tomto sprintu udělá. Pořadí kliknutí = priorita.');
+      ? (has('lean') ? tr('Klikni na položky, které tým {inP} udělá. {v} ~ je jen odhad hodnoty – skutečnost ukáže dodání nebo experiment {e}.', { inP: per().inP, v: ic('hodnota', 'sm'), e: ic('zkumavka', 'sm') }) : tr('Klikni na položky, které tým {inP} udělá. {v} ~ je jen odhad hodnoty – skutečnost ukáže dodání.', { inP: per().inP, v: ic('hodnota', 'sm') }))
+      : tr('Klikni na položky, které tým {inThis} udělá. Pořadí kliknutí = priorita.', { inThis: per().inThis });
   const goal = AP() === 'agile'
     ? (() => { const next = S.sc.milestones.find(m => m.afterSprint >= S.sprint); return `<li>${tr('Dodaná hodnota zatím <b>{v}</b>', { v: S.valueDelivered })}${next ? tr(', další cíl: {name} – {target}', { name: next.name, target: next.target }) : ''}.</li>`; })()
     : `<li>${tr('Zbývá dokončit <b>{n}</b> Must položek ({period} {s} z {all}).', { n: mustLeft, period: per().nom.toLowerCase(), s: S.sprint, all: periods() })}</li>`;
   return `
-    <div class="phase-title"><span class="phase">${tr('{nom} {n} z {all}', { nom: per().nom, n: S.sprint, all: periods() })}</span><h2>${tr('Plánování {gen}', { gen: per().gen })}</h2></div>
+    <div class="phase-title"><span class="phase">${tr('{nom} {n} z {all}', { nom: per().nom, n: S.sprint, all: periods() })}</span><h2>${capFirst(tr('Plánování {gen}', { gen: per().gen }))}</h2></div>
     ${timeline()}
     <div class="plan-grid">
       <div class="card backlog">
@@ -2068,7 +2077,7 @@ function plan() {
         <div class="cap-num ${over ? 'over' : ''}"><b>${used}</b> / ${cap} SP</div>
         <div class="bar cap ${over ? 'over' : ''}"><i style="width:${pct}%"></i></div>
         ${over ? `<p class="warn">${ic('ok')} ${tr('Přetížení! Tým nestihne vše a morálka i kvalita utrpí.')}</p>` : ''}
-        ${has('lean') && AP() !== 'pred' ? `<p class="hint">${ic('zkumavka')} ${tr('Experimenty v tomto sprintu: {n} / {all}', { n: S.experiments, all: expPerSprint() })}</p>` : ''}
+        ${has('lean') && AP() !== 'pred' ? `<p class="hint">${ic('zkumavka')} ${tr('Experimenty {inThis}: {n} / {all}', { inThis: per().inThis, n: S.experiments, all: expPerSprint() })}</p>` : ''}
         <ul class="facts">
           <li>${tr('Kapacita: {list}.', { list: parts.map(([l, v], i) => `${l} ${i ? signed(v) : v}`).join(', ') })}</li>
           ${goal}
@@ -2168,7 +2177,7 @@ const crewText = crew => Object.entries(crew).map(([k, n]) => `${n} ${skillLabel
 
 function phaseTimeline() {
   const phases = S.sc.phases;
-  const [top, bottom] = TIMELINE_LABELS.pred;
+  const [top, bottom] = TIMELINE_LABELS.pred();
   const cols = phases.map(p => `${p.days}fr`).join(' ');
   const ms = phases.map((p, i) => {
     const st = S.milestones[p.id] || 'pending';
@@ -2401,7 +2410,7 @@ function shift() {
       <button class="btn primary big" data-action="confirmShift">${tr('Potvrdit úpravu mixu')} ${GO}</button>
     </div>`;
   return `
-    <div class="phase-title"><span class="phase">${ic(isInsane() ? 'velmiobtizna' : 'narocna')} ${tr('Změna kontextu · po {loc} {n}', { loc: APPROACHES[AP()].period === 'Etapa' ? tr('etapě') : tr('sprintu'), n: S.sprint })}</span><h2>${sh.title}</h2></div>
+    <div class="phase-title"><span class="phase">${ic(isInsane() ? 'velmiobtizna' : 'narocna')} ${tr('Změna kontextu · po {loc} {n}', { loc: per().loc, n: S.sprint })}</span><h2>${sh.title}</h2></div>
     <div class="card shift-card">
       <p class="situation">${sh.text}</p>
       ${changes.length ? `<ul class="causes">${changes.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}

@@ -131,8 +131,8 @@
     {
       "id": "m1",
       "name": "Network and equipment",
-      "okText": "The network and equipment in the extension are up. Pilot operation can be prepared from sprint 3.",
-      "lateText": "Construction slipped. Pilot operation can't be prepared until sprint 4."
+      "okText": "The network and equipment in the extension are up. Pilot operation can be prepared from week 5.",
+      "lateText": "Construction slipped. Pilot operation can't be prepared until week 7."
     },
     {
       "id": "m2",
@@ -287,7 +287,7 @@
       "id": "tablety",
       "title": "Nurses want bedside tablets",
       "text": "Nurses want the software to work on bedside tablets too. It wasn't in the brief.",
-      "lesson": "A new user request goes into the backlog and the Product Owner orders it. Building it on the side, off-plan, breaks the sprint.",
+      "lesson": "A new user request goes into the backlog and the Product Owner orders it. Building it on the side, off-plan, breaks the agreed work.",
       "choices": [
         {
           "text": "Into the backlog; the head nurse orders it and tests it on one shift",
@@ -295,7 +295,7 @@
         },
         {
           "text": "Build it now, off-plan",
-          "feedback": "The sprint fell apart and the tablet version is half-baked."
+          "feedback": "The plan fell apart and the tablet version is half-baked."
         },
         {
           "text": "Refuse – it's not in the brief",

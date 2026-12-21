@@ -166,31 +166,31 @@
       "id": "kanban",
       "name": "Kanban s WIP limity",
       "desc": "Plynulý tok práce s omezeným počtem rozpracovaných úkolů.",
-      "mech": "Přetížení sprintu bolí méně (💪 −3 místo −8). Dodaná hodnota zvyšuje 😊 naplno."
+      "mech": "Přetížení týmu bolí méně (💪 −3 místo −8). Dodaná hodnota zvyšuje 😊 naplno."
     },
     {
       "id": "po",
       "name": "Product Owner s mandátem a časem",
       "desc": "Člověk z řad uživatelů rozhoduje o pořadí backlogu a je týmu k dispozici.",
-      "mech": "+6 😊 +3 ⭐. Bez PO spokojenost každý sprint klesá."
+      "mech": "+6 😊 +3 ⭐. Bez PO spokojenost každé období klesá."
     },
     {
       "id": "retro",
       "name": "Retrospektivy",
-      "desc": "Po každém sprintu tým vyhodnotí, co zlepšit ve způsobu práce.",
-      "mech": "Morálka +2 každý sprint."
+      "desc": "Tým pravidelně vyhodnocuje, co zlepšit ve způsobu práce.",
+      "mech": "Morálka +2 každé období."
     },
     {
       "id": "dod",
       "name": "Přísná Definition of Done",
       "desc": "Hotovo = otestováno, zdokumentováno a v souladu s pravidly (bezpečnost, GDPR).",
-      "mech": "Kvalita +2 každý sprint."
+      "mech": "Kvalita +2 každé období."
     },
     {
       "id": "lean",
       "name": "Hypotézy a experimenty",
       "desc": "Build–Measure–Learn: než tým funkci postaví, levně si ověří, jestli o ni uživatelé stojí.",
-      "mech": "Při plánování můžeš levně ověřit skutečnou hodnotu až 2 nejistých položek za sprint. +2 ⭐"
+      "mech": "Při plánování můžeš levně ověřit skutečnou hodnotu až 2 nejistých položek za období. +2 ⭐"
     }
   ],
   "WORLD_LABEL": {
@@ -402,8 +402,8 @@
       "name": "Sprinty v betonu",
       "story": "Tým se ptá: „Proč děláme review, když termíny všech funkcí jsou stejně předem dané?“",
       "k": "Organizace zvyklá na detailní plánování zavádí agilní tým.",
-      "f": "Sprinty uvnitř detailního plánu, kde má každá funkce pevný termín.",
-      "m": "Zpětná vazba ze sprintů nemůže změnit plán; tým plní harmonogram „po kouscích“ a přepisuje Gantt.",
+      "f": "Agilní práce uvnitř detailního plánu, kde má každá funkce pevný termín.",
+      "m": "Zpětná vazba od uživatelů nemůže změnit plán; tým plní harmonogram „po kouscích“ a přepisuje Gantt.",
       "d": "Agilní rituály bez agilních přínosů, frustrace týmu, klesající kvalita."
     },
     {
@@ -544,7 +544,7 @@
     {
       "id": "tovarna_na_funkce",
       "name": "Továrna na funkce",
-      "story": "Tým dodal pět funkcí za tři sprinty. Uživatelé používají dvě.",
+      "story": "Tým dodal pět funkcí za šest týdnů. Uživatelé používají dvě.",
       "k": "Startup pod tlakem ukázat pokrok.",
       "f": "Úspěch se měří počtem dodaných funkcí, hypotézy se neověřují.",
       "m": "Staví se podle odhadů a přání, ne podle ověřeného zájmu uživatelů.",
@@ -615,8 +615,8 @@
       "lesson": "Udržitelné tempo je základ agility. A pozor na Brooksův zákon: přidání lidí do zpožděného projektu ho krátkodobě ještě zpomalí.",
       "choices": [
         {
-          "text": "V příštím sprintu snížit závazek a dát lidem vydechnout",
-          "feedback": "Příští sprint bude menší, ale tým se vrátí v plné síle a bez chyb z únavy."
+          "text": "Na příští dva týdny snížit závazek a dát lidem vydechnout",
+          "feedback": "Tým teď dodá méně, ale vrátí se v plné síle a bez chyb z únavy."
         },
         {
           "text": "Nařídit přesčasy",
@@ -676,7 +676,7 @@
       "choices": [
         {
           "text": "Nakreslit Gantt s termínem každé user story",
-          "feedback": "Plán je zastaralý po prvním sprintu a tým ho neustále přepisuje."
+          "feedback": "Plán je zastaralý po pár týdnech a tým ho neustále přepisuje."
         },
         {
           "text": "Gantt s milníky vydání (v1 ke spuštění) + seznam dodaných přírůstků",
@@ -691,16 +691,16 @@
     {
       "id": "drobnost",
       "title": "„Jen jedna drobnost…“",
-      "text": "Sponzor projektu ({sponsor}) chodí každý týden přímo za členy týmu s „drobnými“ požadavky. Tým je plní bokem a cíle sprintů se rozpadají.",
+      "text": "Sponzor projektu ({sponsor}) chodí každý týden přímo za členy týmu s „drobnými“ požadavky. Tým je plní bokem a domluvené cíle se rozpadají.",
       "lesson": "Všechny požadavky na agilní část jdou přes Product Ownera a backlog. Práce „bokem“ ničí transparentnost i plánování.",
       "choices": [
         {
           "text": "Slušně ho nasměrovat na Product Ownera – požadavky půjdou do backlogu",
-          "feedback": "Sponzor chvíli bručel, ale na review vidí, že jeho nápady jsou v backlogu seřazené podle hodnoty. Tým má zase jasný cíl sprintu."
+          "feedback": "Sponzor chvíli bručel, ale vidí, že jeho nápady jsou v backlogu seřazené podle hodnoty. Tým má zase jasný cíl."
         },
         {
           "text": "Tým bude drobnosti dál plnit – je to přece sponzor",
-          "feedback": "Skrytá práce mimo backlog: plán sprintu neplatí a nikdo neví, kam mizí kapacita."
+          "feedback": "Skrytá práce mimo backlog: plán neplatí a nikdo neví, kam mizí kapacita."
         },
         {
           "text": "Zakázat sponzorovi mluvit s týmem",
@@ -715,16 +715,16 @@
       "lesson": "Technický dluh je potřeba splácet průběžně. Je to investice do udržitelného tempa, ne „ztracený čas“.",
       "choices": [
         {
-          "text": "Vyhradit v každém sprintu kousek kapacity na splácení dluhu",
-          "feedback": "Příští sprint je o kousek menší, ale tempo se dlouhodobě stabilizuje."
+          "text": "Vyhradit průběžně kousek kapacity na splácení dluhu",
+          "feedback": "Na nové funkce zbude o kousek méně, ale tempo se dlouhodobě stabilizuje."
         },
         {
           "text": "Dluh řešit až po spuštění",
           "feedback": "Dluh se úročí: chyby přibývají a po spuštění bude oprava dražší."
         },
         {
-          "text": "Celý příští sprint věnovat jen úklidu",
-          "feedback": "Řešení je čistší, ale stakeholdeři celý sprint neuvidí žádnou novou hodnotu."
+          "text": "Příští dva týdny věnovat jen úklidu",
+          "feedback": "Řešení je čistší, ale stakeholdeři dva týdny neuvidí žádnou novou hodnotu."
         }
       ]
     },
@@ -791,7 +791,7 @@
     {
       "id": "nefunguje",
       "title": "Hotovo, ale nefunguje",
-      "text": "Na sprint review se ukáže, že funkce označená jako „hotová“ v reálném prostředí nefunguje. Na počítači vývojáře šlapala.",
+      "text": "Při předvedení uživatelům se ukáže, že funkce označená jako „hotová“ v reálném prostředí nefunguje. Na počítači vývojáře šlapala.",
       "lesson": "Jasná Definition of Done a „blameless“ přístup k chybám: hledáme příčinu v procesu, ne viníka.",
       "choices": [
         {
@@ -812,10 +812,10 @@
       "id": "daily",
       "title": "Sponzor na daily scrumu",
       "text": "Sponzor ({sponsor}) začal chodit na každý daily scrum, vyptává se jednotlivců a rozděluje jim úkoly.",
-      "lesson": "Daily scrum je plánovací schůzka týmu, ne report nadřízenému. Stakeholdeři mají své místo na sprint review.",
+      "lesson": "Daily scrum je plánovací schůzka týmu, ne report nadřízenému. Stakeholdeři mají své místo při předvádění výsledků.",
       "choices": [
         {
-          "text": "Vysvětlit smysl daily a pozvat ho na sprint review, kde uvidí výsledky",
+          "text": "Vysvětlit smysl daily a pozvat ho na předvedení hotové práce, kde uvidí výsledky",
           "feedback": "Sponzor na review nadšeně zkouší hotové funkce a daily patří zase týmu."
         },
         {
