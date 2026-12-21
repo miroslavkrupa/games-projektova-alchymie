@@ -491,7 +491,10 @@ function splitInt(total, n) {
   return Array.from({ length: n }, (_, i) => base + (i < total % n ? 1 : 0));
 }
 
-const SPLIT_LESSON = tr('Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.');
+// Poučení o dělení velké položky mluví o etapě, nebo o sprintu podle toho, jak se projekt právě řídí.
+const splitLesson = () => (APPROACHES[AP()].period === 'Etapa'
+  ? tr('Co se nevejde do jedné etapy, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.')
+  : tr('Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.'));
 
 function splitItem(it) {
   const cap = capacity();
@@ -515,7 +518,7 @@ function splitItem(it) {
   const note = tr('{name} na {n} části', { name: it.name, n });
   const l = S.lessons.find(x => x.key === 'split');
   if (l) l.choice += `, ${note}`;
-  else S.lessons.push({ period: S.sprint, key: 'split', title: tr('Příliš velká položka'), rating: 'best', choice: tr('rozděleno: {note}', { note }), lesson: SPLIT_LESSON });
+  else S.lessons.push({ period: S.sprint, key: 'split', title: tr('Příliš velká položka'), rating: 'best', choice: tr('rozděleno: {note}', { note }), lesson: splitLesson() });
 }
 
 function itemLock(item) {

@@ -391,7 +391,7 @@
     {
       "id": "sdilene_knowhow",
       "name": "Sdílené know-how",
-      "story": "Ve sprintu 5 onemocněl klíčový člověk. Díky sdíleným znalostem ho kolegové bez potíží zastoupili.",
+      "story": "V druhé půlce projektu onemocněl klíčový člověk. Díky sdíleným znalostem ho kolegové bez potíží zastoupili.",
       "k": "Dočasný projektový tým, kde klíčové znalosti drží několik lidí.",
       "f": "Párová práce, krátká dokumentace a předávací schůzky.",
       "m": "Znalosti se šíří týmem a nezávisí na jednotlivcích.",
@@ -431,7 +431,7 @@
       "k": "Tlak na rychlý start a přesvědčení, že „řízení zdržuje“.",
       "f": "Minimum pravidel, rolí a koordinace.",
       "m": "Nikdo neví, kdo rozhoduje; závislosti a rizika nikdo nehlídá.",
-      "d": "Chyby a skluz každý sprint."
+      "d": "Chyby a skluz se opakují po celý projekt."
     },
     {
       "id": "bez_vlastnika",
@@ -474,14 +474,14 @@
       "name": "Hrdinské tempo",
       "story": "Tým jede na doraz. Dva nejzkušenější lidé zvažují odchod.",
       "k": "Pevný termín a narůstající skluz.",
-      "f": "Přesčasy a přetěžování sprintů jako trvalá rezerva kapacity.",
+      "f": "Přesčasy a přetěžování týmu jako trvalá rezerva kapacity.",
       "m": "Krátkodobě víc práce, dlouhodobě únava, chyby a odchody lidí.",
       "d": "Klesající morálka a kvalita."
     },
     {
       "id": "ostrov_znalosti",
       "name": "Ostrov znalostí",
-      "story": "Ve sprintu 5 onemocněl člověk, který jediný rozuměl klíčové části řešení. Práce týden stála.",
+      "story": "V druhé půlce projektu onemocněl člověk, který jediný rozuměl klíčové části řešení. Práce týden stála.",
       "k": "Dočasný tým, kde klíčové know-how drží jednotlivci.",
       "f": "Žádné systematické sdílení znalostí.",
       "m": "Když klíčový člověk vypadne, práce stojí a nikdo neví, jak věci fungují.",

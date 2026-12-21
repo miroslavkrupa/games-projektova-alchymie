@@ -391,7 +391,7 @@
     {
       "id": "sdilene_knowhow",
       "name": "Shared know-how",
-      "story": "In sprint 5 a key person fell ill. Thanks to shared knowledge, colleagues covered for them with no trouble.",
+      "story": "In the second half of the project a key person fell ill. Thanks to shared knowledge, colleagues covered for them with no trouble.",
       "k": "A temporary project team where key knowledge sits with a few people.",
       "f": "Pair work, lightweight documentation and handover meetings.",
       "m": "Knowledge spreads through the team and doesn't hinge on individuals.",
@@ -431,7 +431,7 @@
       "k": "Pressure for a quick start and a belief that “management slows us down.”",
       "f": "Minimal rules, roles and coordination.",
       "m": "Nobody knows who decides; nobody watches dependencies and risks.",
-      "d": "Mistakes and slippage every sprint."
+      "d": "Mistakes and slippage keep recurring throughout the project."
     },
     {
       "id": "bez_vlastnika",
@@ -474,14 +474,14 @@
       "name": "Heroic pace",
       "story": "The team is running flat out. The two most experienced people are thinking of leaving.",
       "k": "A fixed deadline and growing slippage.",
-      "f": "Overtime and overloaded sprints as a permanent capacity reserve.",
+      "f": "Overtime and an overloaded team as a permanent capacity reserve.",
       "m": "More work in the short term; fatigue, mistakes and departures in the long term.",
       "d": "Falling morale and quality."
     },
     {
       "id": "ostrov_znalosti",
       "name": "Knowledge island",
-      "story": "In sprint 5, the only person who understood a key part of the solution fell ill. Work stalled for a week.",
+      "story": "In the second half of the project, the only person who understood a key part of the solution fell ill. Work stalled for a week.",
       "k": "A temporary team where key know-how sits with individuals.",
       "f": "No systematic knowledge sharing.",
       "m": "When a key person drops out, work stops and nobody knows how things work.",

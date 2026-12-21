@@ -69,6 +69,7 @@
  "Co se nevejde do délky etapy, ukrojí z <b>rezervy projektu ({buffer})</b>. Když dojde, každý další den stojí {h} i {b}.": "Whatever does not fit into the stage eats into the <b>project buffer ({buffer})</b>. Once it runs out, every extra day costs {h} and {b}.",
  "Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Malé kusy jdou dodat i ověřit.": "If it doesn’t fit into one sprint, you will never deliver it whole. Small pieces can be delivered and tested.",
  "Co se nevejde do jednoho sprintu, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.": "If it doesn't fit into one sprint, you will never deliver it whole. Split a large item into smaller parts that can each be finished and demonstrated – for example by process step, data type or user group.",
+ "Co se nevejde do jedné etapy, nedodáš nikdy celé. Velkou položku rozděl na menší části, z nichž každá jde dokončit a předvést – třeba podle kroků procesu, typů dat nebo skupin uživatelů.": "If it doesn't fit into one stage, you will never deliver it whole. Split a large item into smaller parts that can each be finished and demonstrated – for example by process step, data type or user group.",
  "Co se skrývalo v mlze": "What was hidden in the fog",
  "Co se v etapě dokončilo": "What was finished in the stage",
  "Co sis z projektu odnesl(a)": "What you took away from the project",
