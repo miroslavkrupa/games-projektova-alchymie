@@ -449,7 +449,7 @@
       "k": "Uncertain user requirements.",
       "f": "An agile part with no iterative framework – no sprints, reviews or smooth flow.",
       "m": "Users see the result only at the end; mistakes are discovered late.",
-      "d": "Delivered value raises satisfaction only halfway, and quality drops."
+      "d": "Delivered value raises satisfaction only halfway, quality drops, and the project cannot earn three stars."
     },
     {
       "id": "slepy_plan",

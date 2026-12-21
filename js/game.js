@@ -590,6 +590,11 @@ function runSprint() {
   const value = sum(delivered, itemValue);
   S.valueDelivered += value;
   const feedback = AP() === 'pred' || chosenPractices().some(p => p.feedbackLoop);
+  // Období bez iterativního rámce v agilním nebo hybridním projektu se počítají – stojí třetí hvězdu.
+  if (AP() !== 'pred') {
+    S.agilePeriods = (S.agilePeriods || 0) + 1;
+    if (!feedback) S.blindPeriods = (S.blindPeriods || 0) + 1;
+  }
   const notes = [];
   const effects = { spokojenost: Math.round(value / (feedback ? 6 : 12)) };
   if (unfinished.length) {
@@ -1936,6 +1941,9 @@ function kickoffRules() {
       tr('V každé etapě přijde <b>událost</b>; některé volby odemyká jen správná praktika. Po 2. etapě tě čeká <b>kontrolní den</b>.'),
     ];
   }
+  // Bez iterativního rámce hráč předem ví, co ho to bude stát (na velmi obtížné úrovni se nenapovídá).
+  const blind = hints() && !chosenPractices().some(p => p.feedbackLoop)
+    ? [`${ic('ok')} ${tr('V mixu chybí <b>iterativní rámec</b> (Scrum nebo Kanban). Uživatelé výsledky průběžně nevidí: dodaná hodnota zvedá spokojenost jen napůl, kvalita klesá a projekt <b>nezíská tři hvězdy</b>.')}`] : [];
   if (AP() === 'agile') {
     return [
       tr('Rozsah <b>není pevný</b>. Cílem je co nejvíc <b>skutečné hodnoty pro uživatele</b> – měří se trakce po 2., 4. a 6. {loc}.', { loc: per().loc }),
@@ -1943,6 +1951,7 @@ function kickoffRules() {
       has('lean') ? tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání, nebo ji <b>ověříš experimentem {icon}</b> (až {n} za {acc}).', { icon: ic('zkumavka', 'sm'), n: expPerSprint(), acc: per().acc }) : tr('Hodnota u položek je jen <b>odhad (hypotéza)</b> – skutečnost ukáže až dodání.'),
       tr('Dodané funkce mohou odhalit <b>nové podněty od uživatelů</b> – backlog se vyvíjí.'),
       tr('Během {every} přijde <b>událost</b>. V polovině projektu tě čeká <b>demo day</b> pro investory.', { every: per().every }),
+      ...blind,
     ];
   }
   return [
@@ -1951,6 +1960,7 @@ function kickoffRules() {
     tr('Prioritizuj podle <b>MoSCoW</b>. Všechny <b>Must</b> položky musí být hotové do {launch}.', { launch: t.launch }),
     ...(S.sc.dependency ? [tr('Některé položky na sobě závisí – a {hint} Tady se oba přístupy v jednom projektu potkávají!', { hint: S.sc.dependency.hint })] : [tr('Některé položky na sobě závisí. Integrační milník ověří, že prediktivně i agilně řízené části do sebe zapadají.')]),
     tr('Během {every} přijde <b>událost</b>. Některé volby odemyká jen správná praktika. V polovině projektu tě čeká <b>stage gate</b>.', { every: per().every }),
+    ...blind,
   ];
 }
 
@@ -2532,6 +2542,8 @@ function starResult(score) {
   const r = S.sc.stars;
   const ko = r.ko.map(c => ({ text: c.text, ok: starCheck(c) }));
   const top = r.top.map(c => ({ text: c.text, ok: starCheck(c) }));
+  // Vývoj naslepo: kdo řídil agilní práci bez iterativního rámce, na tři hvězdy nedosáhne.
+  if (S.agilePeriods) top.push({ text: tr('Agilně řízená práce měla po celý projekt iterativní rámec (Scrum nebo Kanban)'), ok: !S.blindPeriods });
   const byScore = r.at.filter(t => score >= t).length;
   let stars = byScore;
   let why = null;

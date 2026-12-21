@@ -315,7 +315,7 @@ const PATTERNS = [
     k: 'Nejisté požadavky uživatelů.',
     f: 'Agilní část bez iterativního rámce – žádné sprinty, review ani plynulý tok.',
     m: 'Uživatelé uvidí výsledek až na konci; omyly se odhalí pozdě.',
-    d: 'Dodaná hodnota zvedá spokojenost jen napůl a kvalita klesá.',
+    d: 'Dodaná hodnota zvedá spokojenost jen napůl, kvalita klesá a projekt nezíská tři hvězdy.',
   },
   {
     id: 'slepy_plan', approaches: ['hybrid', 'pred'], type: 'anti', icon: '🧭', name: 'Prediktivní část bez plánu',
